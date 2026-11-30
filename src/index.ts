@@ -329,7 +329,58 @@ async function hitungPesanan(): Promise<void> {
         menu.tersedia = false; // mengubah status menu menjadi tidak tersedia
     }
 }
+// ============================================================================
+// BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
+// ============================================================================
 
+// Fungsi: membaca ID menu baru. Enter = ID dibuat otomatis, atau user boleh mengetik ID sendiri.
+// ID yang diketik divalidasi: hanya huruf/angka, maksimal 10 karakter, dan tidak boleh kembar.
+async function bacaIdBaru(): Promise<string> {
+    let idHasil: string = ""; // menampung ID yang sudah valid
+    let valid: boolean = false; // penanda apakah ID sudah valid
+    // WHILE : ulangi pertanyaan sampai ID yang dimasukkan valid
+    while (!valid) {
+        const masukan: string = (await tanya("ID menu (Enter = otomatis): ")).toUpperCase(); // membaca ID, dijadikan huruf besar
+        // IF 1 : Enter kosong berarti ID dibuat otomatis (dijamin unik oleh buatIdBaru)
+        if (masukan === "") {
+            idHasil = buatIdBaru(); // membuat ID otomatis yang belum dipakai
+            valid = true; // menandai ID sudah valid
+        } else if (masukan.length > 10 || !/^[A-Z0-9]+$/.test(masukan)) {
+            // IF 2 (majemuk, operator || dan !) : tolak ID terlalu panjang atau berisi spasi/simbol
+            console.log("ID hanya boleh huruf dan angka tanpa spasi, maksimal 10 karakter."); // pesan format ID salah
+        } else if (cariIndeksById(masukan) !== -1) {
+            // IF 3 : tolak ID yang sudah dipakai menu lain (pencegahan duplikasi ID)
+            console.log("ID " + masukan + " sudah dipakai menu lain. Gunakan ID yang berbeda."); // pesan ID kembar
+        } else {
+            idHasil = masukan; // ID yang diketik sudah benar dan belum dipakai
+            valid = true; // menandai ID sudah valid
+        }
+    }
+    return idHasil; // mengembalikan ID yang valid
+}
+// CREATE : menambah menu baru ke array daftarMenu
+async function tambahMenu(): Promise<void> {
+    console.log("\n=== TAMBAH MENU BARU ==="); // menampilkan judul fitur
+    const nama: string = await bacaTeks("Nama menu: "); // nama wajib diisi (tidak kosong, maksimal 30 karakter)
+    // some : memeriksa apakah sudah ada menu dengan nama yang sama (huruf besar/kecil diabaikan)
+    const namaKembar: boolean = daftarMenu.some((menu) => menu.nama.toLowerCase() === nama.toLowerCase());
+    // IF 4 : menolak nama yang sudah dipakai menu lain
+    if (namaKembar) {
+        console.log("Gagal: menu dengan nama tersebut sudah ada."); // pesan nama kembar
+        return; // batal menambah data
+    }
+    const id: string = await bacaIdBaru(); // ID unik (otomatis atau diketik user), ditanya setelah nama lolos
+    const kategori: string = await bacaKategori(); // memilih kategori 1-3
+    const harga: number = await bacaAngka("Harga (Rp, minimal 1): ", 1); // harga tidak boleh 0/negatif/pecahan
+    const stok: number = await bacaAngka("Stok awal (minimal 0): ", 0); // stok boleh 0 tapi tidak negatif
+    const tersedia: boolean = await bacaYaTidak("Menu tersedia untuk dijual? (y/n): "); // status menu
+       // membuat objek menu baru sesuai bentuk MenuItem
+    const menuBaru: MenuItem = { id: id, nama: nama, kategori: kategori, harga: harga, stok: stok, tersedia: tersedia };
+    daftarMenu.push(menuBaru); // push : menambah menu baru ke akhir array
+    console.log("Berhasil menambah menu dengan ID " + menuBaru.id + "."); // memberi tahu bahwa data tersimpan
+    console.log("  " + menuBaru.id + " - " + menuBaru.nama + " (" + menuBaru.kategori + ", " + formatRupiah(menuBaru.harga) + ", stok " + menuBaru.stok + ")"); // ringkasan data yang baru ditambahkan
+
+}
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
@@ -352,6 +403,7 @@ async function main(): Promise<void> {
         const pilihan: string = await tanya("Pilih menu (0-7): ");
         switch (pilihan) {
             case "1":
+               await tambahMenu();
                 break;
             case "2":
                 break;
