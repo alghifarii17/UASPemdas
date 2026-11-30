@@ -329,6 +329,35 @@ async function hitungPesanan(): Promise<void> {
         menu.tersedia = false; // mengubah status menu menjadi tidak tersedia
     }
 }
+// ============================================================================
+// BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
+// ============================================================================
+
+// Fungsi: membaca ID menu baru. Enter = ID dibuat otomatis, atau user boleh mengetik ID sendiri.
+// ID yang diketik divalidasi: hanya huruf/angka, maksimal 10 karakter, dan tidak boleh kembar.
+async function bacaIdBaru(): Promise<string> {
+    let idHasil: string = ""; // menampung ID yang sudah valid
+    let valid: boolean = false; // penanda apakah ID sudah valid
+    // WHILE : ulangi pertanyaan sampai ID yang dimasukkan valid
+    while (!valid) {
+        const masukan: string = (await tanya("ID menu (Enter = otomatis): ")).toUpperCase(); // membaca ID, dijadikan huruf besar
+        // IF 1 : Enter kosong berarti ID dibuat otomatis (dijamin unik oleh buatIdBaru)
+        if (masukan === "") {
+            idHasil = buatIdBaru(); // membuat ID otomatis yang belum dipakai
+            valid = true; // menandai ID sudah valid
+        } else if (masukan.length > 10 || !/^[A-Z0-9]+$/.test(masukan)) {
+            // IF 2 (majemuk, operator || dan !) : tolak ID terlalu panjang atau berisi spasi/simbol
+            console.log("ID hanya boleh huruf dan angka tanpa spasi, maksimal 10 karakter."); // pesan format ID salah
+        } else if (cariIndeksById(masukan) !== -1) {
+            // IF 3 : tolak ID yang sudah dipakai menu lain (pencegahan duplikasi ID)
+            console.log("ID " + masukan + " sudah dipakai menu lain. Gunakan ID yang berbeda."); // pesan ID kembar
+        } else {
+            idHasil = masukan; // ID yang diketik sudah benar dan belum dipakai
+            valid = true; // menandai ID sudah valid
+        }
+    }
+    return idHasil; // mengembalikan ID yang valid
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
