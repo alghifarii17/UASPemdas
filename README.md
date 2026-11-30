@@ -13,8 +13,8 @@
 
 | No. | Nama Anggota | NIM | Akun GitHub | Tugas dan Tanggung Jawab |
 |---|---|---|---|---|
-| 1 | Mochavy Amadeo Alghifari  | `263140700111054` | `@alghifarii17` | Bertanggung jawab dalam setup repository (`.gitignore`, `tsconfig.json`, `package.json`), struktur data `Menu` dan seed, fungsi input/validasi, menu utama (loop), serta pengembangan fitur **Create**. Laporan: Sampul, 1.1 Deskripsi Masalah, 1.5 Algorithmic Thinking, 3.1 Pemetaan Ketentuan, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub). Branch: `feature/validasi-v2`, `feature/create-simpan`. 
-| 2 | Najwan Azhim M | `263140700111042` | `@NajwanAzhimM` | Bertanggung jawab dalam pengembangan readme, pengembangan fitur **Read** (semua data dan detail by ID), fitur **Update**, dan fungsi tampilan tabel. Laporan: , Bab II Flowchart, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub), 3.3 Screenshot Hasil Pengujian Program (Create). Branch: `fondasi-dan-menu-utama`, `feature/create-menu`. 
+| 1 | Mochavy Amadeo Alghifari  | `263140700111054` | `@alghifarii17` | Bertanggung jawab dalam setup repository (`.gitignore`, `tsconfig.json`, `package.json`), struktur data `Menu` dan seed, fungsi input/validasi, menu utama (loop), serta pengembangan fitur **Read** (semua data dan detail by ID). Laporan: Sampul, 1.1 Deskripsi Masalah, 1.5 Algorithmic Thinking, 3.1 Pemetaan Ketentuan, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub). Branch: `feature/validasi-v2`, `feature/create-simpan`. 
+| 2 | Najwan Azhim M | `263140700111042` | `@NajwanAzhimM` | Bertanggung jawab dalam pengembangan readme, pengembangan fitur **Create** dan fitur**Update**, dan fungsi tampilan tabel. Laporan: , Bab II Flowchart, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub), 3.3 Screenshot Hasil Pengujian Program (Create). Branch: `fondasi-dan-menu-utama`, `feature/create-menu`. 
 | 3 | Yudhistira Prasetyo Aji Padantyo | `263140700111050` | `@yudhistira2207-collab` | Bertanggung jawab dalam pengembangan fitur **Delete** (konfirmasi Y/N), fitur **Search** (kata kunci + filter), dan fitur **Transaksi Kasir**. Laporan: 1.2 Decomposition 1.3 Pattern Recognition, 1.4 Abstraction, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub) dan 3.3  Screenshot Hasil Pengujian Program (Menu Utama). Branch: `feature/kasir`, `feature/create-input`, `feature/transaksi`.
 
 Setiap anggota juga me-review Pull Request anggota lain. Tabel ini diperbarui pada setiap progress.
@@ -84,9 +84,9 @@ Pengembangan project dilakukan melalui beberapa tahapan:
 - [ ] **Yudhistira:**  1.3 Pattern Recognition, 1.4 Abstraction, Transaksi Kasir, 3.3 Screenshot Hasil Pengujian Program. 
 
 ### Progress 3 — 30 Nov 2026
-- [ ] **Alghi:** Fitur Create + validasi.
-- [ ] **Najwan:** Laporan algoritma Create.
-- [ ] **Yudhistira:** Review PR.
+- [ ] **Alghi:** 1.5 Algorithmic Thinking (Create), 3.1 Pemetaan Pemenuhan Ketentuan Project (Update)
+- [ ] **Najwan:** Fitur Create + validasi, 3.3 Screenshot Hasil Pengujian Program (Create)
+- [ ] **Yudhistira:** Review PR, 3.2 Tabel Kontribusi Anggota Tim (Update)
 
 ### Progress 4 — 2 Des 2026
 - [ ] **Alghi:** Review PR.

@@ -374,12 +374,6 @@ async function tambahMenu(): Promise<void> {
     const harga: number = await bacaAngka("Harga (Rp, minimal 1): ", 1); // harga tidak boleh 0/negatif/pecahan
     const stok: number = await bacaAngka("Stok awal (minimal 0): ", 0); // stok boleh 0 tapi tidak negatif
     const tersedia: boolean = await bacaYaTidak("Menu tersedia untuk dijual? (y/n): "); // status menu
-       // membuat objek menu baru sesuai bentuk MenuItem
-    const menuBaru: MenuItem = { id: id, nama: nama, kategori: kategori, harga: harga, stok: stok, tersedia: tersedia };
-    daftarMenu.push(menuBaru); // push : menambah menu baru ke akhir array
-    console.log("Berhasil menambah menu dengan ID " + menuBaru.id + "."); // memberi tahu bahwa data tersimpan
-    console.log("  " + menuBaru.id + " - " + menuBaru.nama + " (" + menuBaru.kategori + ", " + formatRupiah(menuBaru.harga) + ", stok " + menuBaru.stok + ")"); // ringkasan data yang baru ditambahkan
-
 }
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
@@ -403,7 +397,6 @@ async function main(): Promise<void> {
         const pilihan: string = await tanya("Pilih menu (0-7): ");
         switch (pilihan) {
             case "1":
-               await tambahMenu();
                 break;
             case "2":
                 break;
