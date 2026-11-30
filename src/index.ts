@@ -358,7 +358,29 @@ async function bacaIdBaru(): Promise<string> {
     }
     return idHasil; // mengembalikan ID yang valid
 }
+// CREATE : menambah menu baru ke array daftarMenu
+async function tambahMenu(): Promise<void> {
+    console.log("\n=== TAMBAH MENU BARU ==="); // menampilkan judul fitur
+    const nama: string = await bacaTeks("Nama menu: "); // nama wajib diisi (tidak kosong, maksimal 30 karakter)
+    // some : memeriksa apakah sudah ada menu dengan nama yang sama (huruf besar/kecil diabaikan)
+    const namaKembar: boolean = daftarMenu.some((menu) => menu.nama.toLowerCase() === nama.toLowerCase());
+    // IF 4 : menolak nama yang sudah dipakai menu lain
+    if (namaKembar) {
+        console.log("Gagal: menu dengan nama tersebut sudah ada."); // pesan nama kembar
+        return; // batal menambah data
+    }
+    const id: string = await bacaIdBaru(); // ID unik (otomatis atau diketik user), ditanya setelah nama lolos
+    const kategori: string = await bacaKategori(); // memilih kategori 1-3
+    const harga: number = await bacaAngka("Harga (Rp, minimal 1): ", 1); // harga tidak boleh 0/negatif/pecahan
+    const stok: number = await bacaAngka("Stok awal (minimal 0): ", 0); // stok boleh 0 tapi tidak negatif
+    const tersedia: boolean = await bacaYaTidak("Menu tersedia untuk dijual? (y/n): "); // status menu
+       // membuat objek menu baru sesuai bentuk MenuItem
+    const menuBaru: MenuItem = { id: id, nama: nama, kategori: kategori, harga: harga, stok: stok, tersedia: tersedia };
+    daftarMenu.push(menuBaru); // push : menambah menu baru ke akhir array
+    console.log("Berhasil menambah menu dengan ID " + menuBaru.id + "."); // memberi tahu bahwa data tersimpan
+    console.log("  " + menuBaru.id + " - " + menuBaru.nama + " (" + menuBaru.kategori + ", " + formatRupiah(menuBaru.harga) + ", stok " + menuBaru.stok + ")"); // ringkasan data yang baru ditambahkan
 
+}
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
@@ -381,6 +403,7 @@ async function main(): Promise<void> {
         const pilihan: string = await tanya("Pilih menu (0-7): ");
         switch (pilihan) {
             case "1":
+               await tambahMenu();
                 break;
             case "2":
                 break;
