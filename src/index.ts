@@ -349,6 +349,18 @@ function ambilStatusMenu(menu: MenuItem): string {
     }
     return status; // mengembalikan teks status
 }
+// Fungsi (mengembalikan nilai hitung): menghitung jumlah menu yang siap dijual
+function hitungJumlahTersedia(): number {
+    let jumlah: number = 0; // penghitung menu siap jual
+    // FOR...OF : menelusuri setiap menu pada array tanpa memakai indeks
+    for (const menu of daftarMenu) {
+        // IF 9 (majemuk, operator &&) : siap jual jika aktif dan stok masih ada
+        if (menu.tersedia && menu.stok > 0) {
+            jumlah += 1; // compound += : tambah satu menu siap jual
+        }
+    }
+    return jumlah; // mengembalikan jumlah menu siap jual
+}
 
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
