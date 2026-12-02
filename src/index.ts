@@ -329,6 +329,130 @@ async function hitungPesanan(): Promise<void> {
         menu.tersedia = false; // mengubah status menu menjadi tidak tersedia
     }
 }
+// FITUR READ (PROGRESS 4)
+// Fungsi: memeriksa apakah data menu masih kosong
+function cekDataKosong(): boolean {
+    return daftarMenu.length === 0; // operator perbandingan === : true jika array tidak berisi data
+}
+// Fungsi: menentukan teks status sebuah menu (dipakai oleh blok 3A dan 3B)
+function ambilStatusMenu(menu: MenuItem): string {
+    let status: string = ""; // menampung teks status hasil pengecekan
+    // IF 8 (rantai if/else if/else dengan operator !) : urutan dari kondisi paling berat
+    if (!menu.tersedia) {
+        status = "Nonaktif"; // menu dimatikan oleh admin
+    } else if (menu.stok === 0) {
+        status = "Habis"; // menu aktif tetapi stok nol
+    } else if (menu.stok <= 5) {
+        status = "Hampir habis"; // stok tinggal sedikit
+    } else {
+        status = "Tersedia"; // stok aman
+    }
+    return status; // mengembalikan teks status
+}
+// Fungsi (mengembalikan nilai hitung): menghitung jumlah menu yang siap dijual
+function hitungJumlahTersedia(): number {
+    let jumlah: number = 0; // penghitung menu siap jual
+    // FOR...OF : menelusuri setiap menu pada array tanpa memakai indeks
+    for (const menu of daftarMenu) {
+        // IF 9 (majemuk, operator &&) : siap jual jika aktif dan stok masih ada
+        if (menu.tersedia && menu.stok > 0) {
+            jumlah += 1; // compound += : tambah satu menu siap jual
+        }
+    }
+    return jumlah; // mengembalikan jumlah menu siap jual
+}
+// Fungsi (mengembalikan nilai hitung): total nilai persediaan seluruh menu (harga x stok)
+function hitungTotalNilaiStok(): number {
+    let total: number = 0; // penampung total nilai persediaan
+    // FOR...OF : menjumlahkan nilai stok tiap menu
+    for (const menu of daftarMenu) {
+        total += hitungSubtotal(menu.harga, menu.stok); // compound += : memakai fungsi hitungSubtotal milik Bagian 2
+    }
+    return total; // mengembalikan total nilai persediaan
+}
+// Fungsi (void): mencetak ringkasan data menu di bawah tabel (dipanggil oleh blok 3A)
+function cetakRingkasanMenu(): void {
+    const jumlahSemua: number = daftarMenu.length; // jumlah seluruh menu
+    const jumlahSiap: number = hitungJumlahTersedia(); // jumlah menu siap jual
+    console.log("Total menu       : " + jumlahSemua + " item"); // mencetak jumlah seluruh menu
+    console.log("Siap dijual      : " + jumlahSiap + " item"); // mencetak jumlah menu siap jual
+    console.log("Tidak siap dijual: " + (jumlahSemua - jumlahSiap) + " item"); // operator aritmatika - : sisanya
+    console.log("Total nilai stok : " + formatRupiah(hitungTotalNilaiStok())); // mencetak total nilai persediaan
+}
+// Fungsi: merapikan teks agar selalu selebar kolom tertentu (rata kiri, dipotong bila terlalu panjang)
+function padKanan(teks: string, lebar: number): string {
+    // IF 10 : potong teks jika melebihi lebar kolom
+    if (teks.length >= lebar) {
+        return teks.substring(0, lebar); // memotong teks sesuai lebar
+    }
+    return teks + " ".repeat(lebar - teks.length); // menambah spasi di kanan
+}
+// Fungsi: merapikan teks agar selalu selebar kolom tertentu (rata kanan, dipakai untuk angka)
+function padKiri(teks: string, lebar: number): string {
+    return teks.padStart(lebar, " "); // menambah spasi di kiri sampai selebar kolom
+}
+// READ (semua data): menampilkan seluruh menu dalam bentuk tabel rapi
+function tampilkanSemuaMenu(): void {
+    console.log("\n=== DAFTAR SEMUA MENU ==="); // menampilkan judul fitur
+    // IF 11 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const garis: string = "-".repeat(88); // garis pemisah tabel
+    console.log(garis);
+    console.log(
+        padKanan("No", 3) + " " + padKanan("ID", 6) + " " + padKanan("Nama", MAKS_NAMA) + " " +
+        padKanan("Kategori", 9) + " " + padKiri("Harga", 10) + " " + padKiri("Stok", 5) + "  " + "Status"
+    ); // mencetak judul kolom tabel
+    console.log(garis);
+    // FOR : menelusuri array dengan indeks supaya nomor urut bisa dicetak
+    for (let i = 0; i < daftarMenu.length; i++) {
+        const menu: MenuItem = daftarMenu[i]; // mengambil menu pada posisi ke-i
+        console.log(
+            padKanan(String(i + 1), 3) + " " + padKanan(menu.id, 6) + " " + padKanan(menu.nama, MAKS_NAMA) + " " +
+            padKanan(menu.kategori, 9) + " " + padKiri(formatRupiah(menu.harga), 10) + " " +
+            padKiri(String(menu.stok), 5) + "  " + ambilStatusMenu(menu)
+        ); // mencetak satu baris data menu
+    }
+    console.log(garis);
+    cetakRingkasanMenu(); // memanggil fungsi ringkasan milik blok 3C
+}
+// READ (detail by ID): menampilkan seluruh informasi satu menu berdasarkan ID
+async function tampilkanDetailMenu(): Promise<void> {
+    console.log("\n=== DETAIL MENU BERDASARKAN ID ==="); // menampilkan judul fitur
+    // IF 12 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const id: string = (await tanya("Masukkan ID menu: ")).toUpperCase(); // membaca ID, dijadikan huruf besar
+    // IF 13 : ID tidak boleh kosong
+    if (id === "") {
+        console.log("ID tidak boleh kosong."); // pesan validasi input kosong
+        return; // keluar dari fungsi
+    }
+    const indeks: number = cariIndeksById(id); // findIndex : mencari posisi menu, -1 jika tidak ada
+    // IF 14 : pesan khusus jika ID tidak ditemukan (kasus tepi)
+    if (indeks === -1) {
+        console.log("Menu dengan ID " + id + " tidak ditemukan."); // memberi tahu ID tidak ada
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil data menu pada posisi yang ditemukan
+    let hargaPlusPajak: number = menu.harga; // mulai dari harga satuan
+    hargaPlusPajak += menu.harga * PAJAK; // compound += : ditambah pajak 10%
+    const garis: string = "=".repeat(43); // garis pemisah tampilan detail
+    console.log(garis);
+    console.log("ID            : " + menu.id); // mencetak ID menu
+    console.log("Nama          : " + menu.nama); // mencetak nama menu
+    console.log("Kategori      : " + menu.kategori); // mencetak kategori menu
+    console.log("Harga         : " + formatRupiah(menu.harga)); // mencetak harga satuan
+    console.log("Harga + pajak : " + formatRupiah(Math.round(hargaPlusPajak))); // mencetak harga setelah pajak
+    console.log("Stok          : " + menu.stok); // mencetak stok
+    console.log("Nilai stok    : " + formatRupiah(hitungSubtotal(menu.harga, menu.stok))); // harga x stok
+    console.log("Status        : " + ambilStatusMenu(menu)); // memakai fungsi status milik blok 3C
+    console.log(garis);
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
@@ -399,8 +523,10 @@ async function main(): Promise<void> {
             case "1":
                 break;
             case "2":
+                await tampilkanSemuaMenu();
                 break;
             case "3":
+                await tampilkanDetailMenu();
                 break;
             case "4":
                 break;
