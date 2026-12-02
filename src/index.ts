@@ -418,6 +418,41 @@ function tampilkanSemuaMenu(): void {
     console.log(garis);
     cetakRingkasanMenu(); // memanggil fungsi ringkasan milik blok 3C
 }
+// READ (detail by ID): menampilkan seluruh informasi satu menu berdasarkan ID
+async function tampilkanDetailMenu(): Promise<void> {
+    console.log("\n=== DETAIL MENU BERDASARKAN ID ==="); // menampilkan judul fitur
+    // IF 12 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const id: string = (await tanya("Masukkan ID menu: ")).toUpperCase(); // membaca ID, dijadikan huruf besar
+    // IF 13 : ID tidak boleh kosong
+    if (id === "") {
+        console.log("ID tidak boleh kosong."); // pesan validasi input kosong
+        return; // keluar dari fungsi
+    }
+    const indeks: number = cariIndeksById(id); // findIndex : mencari posisi menu, -1 jika tidak ada
+    // IF 14 : pesan khusus jika ID tidak ditemukan (kasus tepi)
+    if (indeks === -1) {
+        console.log("Menu dengan ID " + id + " tidak ditemukan."); // memberi tahu ID tidak ada
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil data menu pada posisi yang ditemukan
+    let hargaPlusPajak: number = menu.harga; // mulai dari harga satuan
+    hargaPlusPajak += menu.harga * PAJAK; // compound += : ditambah pajak 10%
+    const garis: string = "=".repeat(43); // garis pemisah tampilan detail
+    console.log(garis);
+    console.log("ID            : " + menu.id); // mencetak ID menu
+    console.log("Nama          : " + menu.nama); // mencetak nama menu
+    console.log("Kategori      : " + menu.kategori); // mencetak kategori menu
+    console.log("Harga         : " + formatRupiah(menu.harga)); // mencetak harga satuan
+    console.log("Harga + pajak : " + formatRupiah(Math.round(hargaPlusPajak))); // mencetak harga setelah pajak
+    console.log("Stok          : " + menu.stok); // mencetak stok
+    console.log("Nilai stok    : " + formatRupiah(hitungSubtotal(menu.harga, menu.stok))); // harga x stok
+    console.log("Status        : " + ambilStatusMenu(menu)); // memakai fungsi status milik blok 3C
+    console.log(garis);
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
