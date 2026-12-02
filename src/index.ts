@@ -330,11 +330,11 @@ async function hitungPesanan(): Promise<void> {
     }
 }
 // FITUR READ (PROGRESS 4)
+// Fungsi: memeriksa apakah data menu masih kosong
 function cekDataKosong(): boolean {
     return daftarMenu.length === 0; // operator perbandingan === : true jika array tidak berisi data
 }
-
-// Fungsi: menentukan teks status sebuah menu 
+// Fungsi: menentukan teks status sebuah menu (dipakai oleh blok 3A dan 3B)
 function ambilStatusMenu(menu: MenuItem): string {
     let status: string = ""; // menampung teks status hasil pengecekan
     // IF 8 (rantai if/else if/else dengan operator !) : urutan dari kondisi paling berat
