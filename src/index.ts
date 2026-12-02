@@ -391,6 +391,33 @@ function padKanan(teks: string, lebar: number): string {
 function padKiri(teks: string, lebar: number): string {
     return teks.padStart(lebar, " "); // menambah spasi di kiri sampai selebar kolom
 }
+// READ (semua data): menampilkan seluruh menu dalam bentuk tabel rapi
+function tampilkanSemuaMenu(): void {
+    console.log("\n=== DAFTAR SEMUA MENU ==="); // menampilkan judul fitur
+    // IF 11 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const garis: string = "-".repeat(88); // garis pemisah tabel
+    console.log(garis);
+    console.log(
+        padKanan("No", 3) + " " + padKanan("ID", 6) + " " + padKanan("Nama", MAKS_NAMA) + " " +
+        padKanan("Kategori", 9) + " " + padKiri("Harga", 10) + " " + padKiri("Stok", 5) + "  " + "Status"
+    ); // mencetak judul kolom tabel
+    console.log(garis);
+    // FOR : menelusuri array dengan indeks supaya nomor urut bisa dicetak
+    for (let i = 0; i < daftarMenu.length; i++) {
+        const menu: MenuItem = daftarMenu[i]; // mengambil menu pada posisi ke-i
+        console.log(
+            padKanan(String(i + 1), 3) + " " + padKanan(menu.id, 6) + " " + padKanan(menu.nama, MAKS_NAMA) + " " +
+            padKanan(menu.kategori, 9) + " " + padKiri(formatRupiah(menu.harga), 10) + " " +
+            padKiri(String(menu.stok), 5) + "  " + ambilStatusMenu(menu)
+        ); // mencetak satu baris data menu
+    }
+    console.log(garis);
+    cetakRingkasanMenu(); // memanggil fungsi ringkasan milik blok 3C
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
