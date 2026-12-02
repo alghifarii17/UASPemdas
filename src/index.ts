@@ -361,7 +361,32 @@ function hitungJumlahTersedia(): number {
     }
     return jumlah; // mengembalikan jumlah menu siap jual
 }
-
+// Fungsi (mengembalikan nilai hitung): total nilai persediaan seluruh menu (harga x stok)
+function hitungTotalNilaiStok(): number {
+    let total: number = 0; // penampung total nilai persediaan
+    // FOR...OF : menjumlahkan nilai stok tiap menu
+    for (const menu of daftarMenu) {
+        total += hitungSubtotal(menu.harga, menu.stok); // compound += : memakai fungsi hitungSubtotal milik Bagian 2
+    }
+    return total; // mengembalikan total nilai persediaan
+}
+// Fungsi (void): mencetak ringkasan data menu di bawah tabel (dipanggil oleh blok 3A)
+function cetakRingkasanMenu(): void {
+    const jumlahSemua: number = daftarMenu.length; // jumlah seluruh menu
+    const jumlahSiap: number = hitungJumlahTersedia(); // jumlah menu siap jual
+    console.log("Total menu       : " + jumlahSemua + " item"); // mencetak jumlah seluruh menu
+    console.log("Siap dijual      : " + jumlahSiap + " item"); // mencetak jumlah menu siap jual
+    console.log("Tidak siap dijual: " + (jumlahSemua - jumlahSiap) + " item"); // operator aritmatika - : sisanya
+    console.log("Total nilai stok : " + formatRupiah(hitungTotalNilaiStok())); // mencetak total nilai persediaan
+}
+// Fungsi: merapikan teks agar selalu selebar kolom tertentu (rata kiri, dipotong bila terlalu panjang)
+function padKanan(teks: string, lebar: number): string {
+    // IF 10 : potong teks jika melebihi lebar kolom
+    if (teks.length >= lebar) {
+        return teks.substring(0, lebar); // memotong teks sesuai lebar
+    }
+    return teks + " ".repeat(lebar - teks.length); // menambah spasi di kanan
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
