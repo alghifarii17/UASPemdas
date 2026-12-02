@@ -387,6 +387,10 @@ function padKanan(teks: string, lebar: number): string {
     }
     return teks + " ".repeat(lebar - teks.length); // menambah spasi di kanan
 }
+// Fungsi: merapikan teks agar selalu selebar kolom tertentu (rata kanan, dipakai untuk angka)
+function padKiri(teks: string, lebar: number): string {
+    return teks.padStart(lebar, " "); // menambah spasi di kiri sampai selebar kolom
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
