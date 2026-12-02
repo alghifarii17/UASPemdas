@@ -387,6 +387,72 @@ function padKanan(teks: string, lebar: number): string {
     }
     return teks + " ".repeat(lebar - teks.length); // menambah spasi di kanan
 }
+// Fungsi: merapikan teks agar selalu selebar kolom tertentu (rata kanan, dipakai untuk angka)
+function padKiri(teks: string, lebar: number): string {
+    return teks.padStart(lebar, " "); // menambah spasi di kiri sampai selebar kolom
+}
+// READ (semua data): menampilkan seluruh menu dalam bentuk tabel rapi
+function tampilkanSemuaMenu(): void {
+    console.log("\n=== DAFTAR SEMUA MENU ==="); // menampilkan judul fitur
+    // IF 11 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const garis: string = "-".repeat(88); // garis pemisah tabel
+    console.log(garis);
+    console.log(
+        padKanan("No", 3) + " " + padKanan("ID", 6) + " " + padKanan("Nama", MAKS_NAMA) + " " +
+        padKanan("Kategori", 9) + " " + padKiri("Harga", 10) + " " + padKiri("Stok", 5) + "  " + "Status"
+    ); // mencetak judul kolom tabel
+    console.log(garis);
+    // FOR : menelusuri array dengan indeks supaya nomor urut bisa dicetak
+    for (let i = 0; i < daftarMenu.length; i++) {
+        const menu: MenuItem = daftarMenu[i]; // mengambil menu pada posisi ke-i
+        console.log(
+            padKanan(String(i + 1), 3) + " " + padKanan(menu.id, 6) + " " + padKanan(menu.nama, MAKS_NAMA) + " " +
+            padKanan(menu.kategori, 9) + " " + padKiri(formatRupiah(menu.harga), 10) + " " +
+            padKiri(String(menu.stok), 5) + "  " + ambilStatusMenu(menu)
+        ); // mencetak satu baris data menu
+    }
+    console.log(garis);
+    cetakRingkasanMenu(); // memanggil fungsi ringkasan milik blok 3C
+}
+// READ (detail by ID): menampilkan seluruh informasi satu menu berdasarkan ID
+async function tampilkanDetailMenu(): Promise<void> {
+    console.log("\n=== DETAIL MENU BERDASARKAN ID ==="); // menampilkan judul fitur
+    // IF 12 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const id: string = (await tanya("Masukkan ID menu: ")).toUpperCase(); // membaca ID, dijadikan huruf besar
+    // IF 13 : ID tidak boleh kosong
+    if (id === "") {
+        console.log("ID tidak boleh kosong."); // pesan validasi input kosong
+        return; // keluar dari fungsi
+    }
+    const indeks: number = cariIndeksById(id); // findIndex : mencari posisi menu, -1 jika tidak ada
+    // IF 14 : pesan khusus jika ID tidak ditemukan (kasus tepi)
+    if (indeks === -1) {
+        console.log("Menu dengan ID " + id + " tidak ditemukan."); // memberi tahu ID tidak ada
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil data menu pada posisi yang ditemukan
+    let hargaPlusPajak: number = menu.harga; // mulai dari harga satuan
+    hargaPlusPajak += menu.harga * PAJAK; // compound += : ditambah pajak 10%
+    const garis: string = "=".repeat(43); // garis pemisah tampilan detail
+    console.log(garis);
+    console.log("ID            : " + menu.id); // mencetak ID menu
+    console.log("Nama          : " + menu.nama); // mencetak nama menu
+    console.log("Kategori      : " + menu.kategori); // mencetak kategori menu
+    console.log("Harga         : " + formatRupiah(menu.harga)); // mencetak harga satuan
+    console.log("Harga + pajak : " + formatRupiah(Math.round(hargaPlusPajak))); // mencetak harga setelah pajak
+    console.log("Stok          : " + menu.stok); // mencetak stok
+    console.log("Nilai stok    : " + formatRupiah(hitungSubtotal(menu.harga, menu.stok))); // harga x stok
+    console.log("Status        : " + ambilStatusMenu(menu)); // memakai fungsi status milik blok 3C
+    console.log(garis);
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
