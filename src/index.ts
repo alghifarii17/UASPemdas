@@ -329,6 +329,27 @@ async function hitungPesanan(): Promise<void> {
         menu.tersedia = false; // mengubah status menu menjadi tidak tersedia
     }
 }
+// FITUR READ (PROGRESS 4)
+function cekDataKosong(): boolean {
+    return daftarMenu.length === 0; // operator perbandingan === : true jika array tidak berisi data
+}
+
+// Fungsi: menentukan teks status sebuah menu 
+function ambilStatusMenu(menu: MenuItem): string {
+    let status: string = ""; // menampung teks status hasil pengecekan
+    // IF 8 (rantai if/else if/else dengan operator !) : urutan dari kondisi paling berat
+    if (!menu.tersedia) {
+        status = "Nonaktif"; // menu dimatikan oleh admin
+    } else if (menu.stok === 0) {
+        status = "Habis"; // menu aktif tetapi stok nol
+    } else if (menu.stok <= 5) {
+        status = "Hampir habis"; // stok tinggal sedikit
+    } else {
+        status = "Tersedia"; // stok aman
+    }
+    return status; // mengembalikan teks status
+}
+
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
@@ -406,8 +427,10 @@ async function main(): Promise<void> {
                await tambahMenu();
                 break;
             case "2":
+                await tampilkanSemuaMenu();
                 break;
             case "3":
+                await tampilkanDetailMenu();
                 break;
             case "4":
                 break;
