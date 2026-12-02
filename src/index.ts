@@ -370,6 +370,15 @@ function hitungTotalNilaiStok(): number {
     }
     return total; // mengembalikan total nilai persediaan
 }
+// Fungsi (void): mencetak ringkasan data menu di bawah tabel (dipanggil oleh blok 3A)
+function cetakRingkasanMenu(): void {
+    const jumlahSemua: number = daftarMenu.length; // jumlah seluruh menu
+    const jumlahSiap: number = hitungJumlahTersedia(); // jumlah menu siap jual
+    console.log("Total menu       : " + jumlahSemua + " item"); // mencetak jumlah seluruh menu
+    console.log("Siap dijual      : " + jumlahSiap + " item"); // mencetak jumlah menu siap jual
+    console.log("Tidak siap dijual: " + (jumlahSemua - jumlahSiap) + " item"); // operator aritmatika - : sisanya
+    console.log("Total nilai stok : " + formatRupiah(hitungTotalNilaiStok())); // mencetak total nilai persediaan
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
