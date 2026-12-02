@@ -361,7 +361,15 @@ function hitungJumlahTersedia(): number {
     }
     return jumlah; // mengembalikan jumlah menu siap jual
 }
-
+// Fungsi (mengembalikan nilai hitung): total nilai persediaan seluruh menu (harga x stok)
+function hitungTotalNilaiStok(): number {
+    let total: number = 0; // penampung total nilai persediaan
+    // FOR...OF : menjumlahkan nilai stok tiap menu
+    for (const menu of daftarMenu) {
+        total += hitungSubtotal(menu.harga, menu.stok); // compound += : memakai fungsi hitungSubtotal milik Bagian 2
+    }
+    return total; // mengembalikan total nilai persediaan
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
