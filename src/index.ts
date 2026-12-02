@@ -379,6 +379,14 @@ function cetakRingkasanMenu(): void {
     console.log("Tidak siap dijual: " + (jumlahSemua - jumlahSiap) + " item"); // operator aritmatika - : sisanya
     console.log("Total nilai stok : " + formatRupiah(hitungTotalNilaiStok())); // mencetak total nilai persediaan
 }
+// Fungsi: merapikan teks agar selalu selebar kolom tertentu (rata kiri, dipotong bila terlalu panjang)
+function padKanan(teks: string, lebar: number): string {
+    // IF 10 : potong teks jika melebihi lebar kolom
+    if (teks.length >= lebar) {
+        return teks.substring(0, lebar); // memotong teks sesuai lebar
+    }
+    return teks + " ".repeat(lebar - teks.length); // menambah spasi di kanan
+}
 // ============================================================================
 // BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 // ============================================================================
