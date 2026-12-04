@@ -543,7 +543,29 @@ async function pilihIndeksMenu(judul: string): Promise<number> {
     }
     return indeks; // mengembalikan posisi menu (atau -1)
 }
+// UPDATE : mengubah data menu berdasarkan ID. Enter = kolom tidak diubah (nilai lama dipakai).
+// Data baru baru disimpan setelah SEMUA input valid, jadi jika dibatalkan data tetap utuh.
+async function ubahMenu(): Promise<void> {
+    const indeks: number = await pilihIndeksMenu("UBAH MENU"); // mendapat posisi menu yang akan diubah
+    // IF 18 : batal jika data kosong / ID tidak ditemukan / ID kosong
+    if (indeks === -1) {
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil objek menu yang akan diubah
+    console.log("Data saat ini:"); // judul nilai lama
+    cetakDetailMenu(menu); // menampilkan nilai lama terlebih dahulu
+    console.log("Tekan Enter pada kolom yang tidak ingin diubah."); // petunjuk melewati kolom
 
+    const namaBaru: string = await bacaTeks("Nama baru [" + menu.nama + "]: ", menu.nama); // Enter = nama lama
+    // some : cek nama kembar dengan menu lain (menu yang sedang diubah tidak ikut dibandingkan)
+    const namaKembar: boolean = daftarMenu.some(
+        (item, i) => i !== indeks && item.nama.toLowerCase() === namaBaru.toLowerCase()
+    );
+    // IF 19 (majemuk di dalam some) : menolak nama yang sudah dipakai menu lain
+    if (namaKembar) {
+        console.log("Gagal: menu lain dengan nama tersebut sudah ada. Data tidak berubah."); // pesan nama kembar
+        return; // batal mengubah data
+    }
 
 
 function tampilkanMenuUtama(): void {
@@ -559,6 +581,29 @@ function tampilkanMenuUtama(): void {
     console.log("7. Kasir / hitung pesanan");
     console.log("0. Keluar");
     console.log("==============================");
+}
+const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kategori lama
+    const hargaBaru: number = await bacaAngka("Harga baru [" + menu.harga + "] (minimal 1): ", 1, menu.harga); // Enter = harga lama
+    const stokBaru: number = await bacaAngka("Stok baru [" + menu.stok + "] (minimal 0): ", 0, menu.stok); // Enter = stok lama
+    const tersediaBaru: boolean = await bacaYaTidak(
+        "Tersedia untuk dijual? (y/n) [" + (menu.tersedia ? "y" : "n") + "]: ", menu.tersedia
+    ); // Enter = status lama
+
+    // IF 20 (majemuk, operator &&) : jika tidak ada satu pun nilai yang berbeda, tidak perlu menyimpan
+    if (
+        namaBaru === menu.nama && kategoriBaru === menu.kategori && hargaBaru === menu.harga &&
+        stokBaru === menu.stok && tersediaBaru === menu.tersedia
+    ) {
+        console.log("Tidak ada perubahan. Data tetap seperti semula."); // pesan tanpa perubahan
+        return; // keluar dari fungsi
+    }
+    menu.nama = namaBaru; // menyimpan nama baru
+    menu.kategori = kategoriBaru; // menyimpan kategori baru
+    menu.harga = hargaBaru; // menyimpan harga baru
+    menu.stok = stokBaru; // menyimpan stok baru
+    menu.tersedia = tersediaBaru; // menyimpan status baru
+    console.log("Berhasil mengubah menu " + menu.id + ". Data terbaru:"); // memberi tahu data tersimpan
+    cetakDetailMenu(menu); // menampilkan data setelah diubah
 }
 
 async function main(): Promise<void> {
