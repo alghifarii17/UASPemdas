@@ -503,8 +503,20 @@ async function tambahMenu(): Promise<void> {
     daftarMenu.push(menuBaru); // push : menambah menu baru ke akhir array
     console.log("Berhasil menambah menu dengan ID " + menuBaru.id + "."); // memberi tahu bahwa data tersimpan
     console.log("  " + menuBaru.id + " - " + menuBaru.nama + " (" + menuBaru.kategori + ", " + formatRupiah(menuBaru.harga) + ", stok " + menuBaru.stok + ")"); // ringkasan data yang baru ditambahkan
-
 }
+// FITUR UPDATE & DELETE (PROGRESS 5)
+// Fungsi (void): mencetak seluruh isi satu menu (dipakai untuk "nilai lama" dan konfirmasi hapus)
+function cetakDetailMenu(menu: MenuItem): void {
+    console.log("  ID       : " + menu.id); // mencetak ID
+    console.log("  Nama     : " + menu.nama); // mencetak nama
+    console.log("  Kategori : " + menu.kategori); // mencetak kategori
+    console.log("  Harga    : " + formatRupiah(menu.harga)); // mencetak harga
+    console.log("  Stok     : " + menu.stok); // mencetak stok
+    console.log("  Dijual   : " + (menu.tersedia ? "Ya" : "Tidak")); // mencetak pilihan tersedia
+    console.log("  Status   : " + ambilStatusMenu(menu)); // memakai fungsi status milik Progress 4
+}
+
+
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
