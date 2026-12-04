@@ -13,9 +13,9 @@
 
 | No. | Nama Anggota | NIM | Akun GitHub | Tugas dan Tanggung Jawab |
 |---|---|---|---|---|
-| 1 | Mochavy Amadeo Alghifari  | `263140700111054` | `@alghifarii17` | Bertanggung jawab dalam setup repository (`.gitignore`, `tsconfig.json`, `package.json`), struktur data `Menu` dan seed, fungsi input/validasi, menu utama (loop), serta pengembangan fitur **Read** (semua data dan detail by ID). Laporan: Sampul, 1.1 Deskripsi Masalah, 1.5 Algorithmic Thinking, 3.1 Pemetaan Ketentuan, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub). Branch: `feature/validasi-v2`, `feature/create-simpan`, `feature/read-kasus-tepi`. 
-| 2 | Najwan Azhim M | `263140700111042` | `@NajwanAzhimM` | Bertanggung jawab dalam pengembangan readme, pengembangan fitur **Create** dan fitur**Update**, dan fungsi tampilan tabel. Laporan: , Bab II Flowchart, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub), 3.3 Screenshot Hasil Pengujian Program (Create & READ). Branch: `fondasi-dan-menu-utama`, `feature/create-menu`, `feature/read-detail-id`. 
-| 3 | Yudhistira Prasetyo Aji Padantyo | `263140700111050` | `@yudhistira2207-collab` | Bertanggung jawab dalam pengembangan fitur **Delete** (konfirmasi Y/N), fitur **Search** (kata kunci + filter), dan fitur **Transaksi Kasir**. Laporan: 1.2 Decomposition 1.3 Pattern Recognition, 1.4 Abstraction, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub) dan 3.3  Screenshot Hasil Pengujian Program (Menu Utama). Branch: `feature/kasir`, `feature/create-input`, `feature/read-semua-data`.
+| 1 | Mochavy Amadeo Alghifari  | `263140700111054` | `@alghifarii17` | Bertanggung jawab dalam setup repository (`.gitignore`, `tsconfig.json`, `package.json`), struktur data `Menu` dan seed, fungsi input/validasi, menu utama (loop), serta pengembangan fitur **Read** (semua data dan detail by ID). Laporan: Sampul, 1.1 Deskripsi Masalah, 1.5 Algorithmic Thinking, 3.1 Pemetaan Ketentuan, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub). Branch: `feature/validasi-v2`, `feature/create-simpan`, `feature/read-kasus-tepi`, `feature/update-delete-helper`.
+| 2 | Najwan Azhim M | `263140700111042` | `@NajwanAzhimM` | Bertanggung jawab dalam pengembangan readme, pengembangan fitur **Create** dan fitur**Update**, dan fungsi tampilan tabel. Laporan: , Bab II Flowchart, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub), 3.3 Screenshot Hasil Pengujian Program (Create & READ). Branch: `fondasi-dan-menu-utama`, `feature/create-menu`, `feature/read-detail-id`, `feature/update-menu`.
+| 3 | Yudhistira Prasetyo Aji Padantyo | `263140700111050` | `@yudhistira2207-collab` | Bertanggung jawab dalam pengembangan fitur **Delete** (konfirmasi Y/N), fitur **Search** (kata kunci + filter), dan fitur **Transaksi Kasir**. Laporan: 1.2 Decomposition 1.3 Pattern Recognition, 1.4 Abstraction, 3.2  Tabel Kontribusi Anggota Tim (Bukti GitHub) dan 3.3  Screenshot Hasil Pengujian Program (Menu Utama, UPDATE & DETELE). Branch: `feature/kasir`, `feature/create-input`, `feature/read-semua-data`, `feature/delete-menu`.
 
 Setiap anggota juga me-review Pull Request anggota lain. Tabel ini diperbarui pada setiap progress.
 
@@ -79,25 +79,24 @@ Pengembangan project dilakukan melalui beberapa tahapan:
 
 
 ### Progress 2 — 27 Nov 2026
-- [ ] **Alghi:** Struktur data, fondasi materi UTS, kerangka menu, 1.5 menu utama, feature/validasi-v2, 3.1 Pemetaan Pemenuhan Ketentuan Project.
-- [ ] **Najwan:** 2.1 Flowchart Alur Menu Utama, 2.2 Keterangan Alur Flowchart, README (Update), Fondasi Dan Menu Utama
-- [ ] **Yudhistira:**  1.3 Pattern Recognition, 1.4 Abstraction, Transaksi Kasir, 3.3 Screenshot Hasil Pengujian Program, feature/kasir.
+- [ ] **Alghi:** Struktur data, fondasi materi UTS, kerangka menu, 1.5  Algorithmic Thinking (Menu Utama), Branch : feature/validasi-v2, 3.1 Pemetaan Pemenuhan Ketentuan Project.
+- [ ] **Najwan:** 2.1 Flowchart Alur Menu Utama, 2.2 Keterangan Alur Flowchart, README (Update), Branch :fondasi Dan Menu Utama
+- [ ] **Yudhistira:**  1.3 Pattern Recognition, 1.4 Abstraction, Transaksi Kasir, 3.3 Screenshot Hasil Pengujian Program, Branch :  feature/kasir.
 
 ### Progress 3 — 30 Nov 2026
-- [ ] **Alghi:** 1.5 Algorithmic Thinking (Create), 3.1 Pemetaan Pemenuhan Ketentuan Project (Update), feature/create-simpan
-- [ ] **Najwan:** Fitur Create + validasi, 3.3 Screenshot Hasil Pengujian Program (Create), README (Update) feature/create-menu.
-- [ ] **Yudhistira:** Review PR, 3.2 Tabel Kontribusi Anggota Tim (Update), feature/create-input.
+- [ ] **Alghi:** 1.5 Algorithmic Thinking (Fitur Create), 3.1 Pemetaan Pemenuhan Ketentuan Project (Update), Branch : feature/create-simpan
+- [ ] **Najwan:** Fitur Create + validasi, 3.3 Screenshot Hasil Pengujian Program (Fitur Create), README (Update) Branch : feature/create-menu.
+- [ ] **Yudhistira:** Review PR, 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/create-input.
 
 ### Progress 4 — 2 Des 2026
-- [ ] **Alghi:** Review PR, Fitur READ, 3.1 Pemetaan Pemenuhan Ketentuan Project (Update), 3.2 Tabel Kontribusi Anggota Tim (Update), feature/read-kasus-tepi.
-- [ ] **Najwan:** 3.3 Screenshot Hasil Pengujian Program (READ), 3.2 Tabel Kontribusi Anggota Tim (Update), README (Update), feature/read-detail-id.
-- [ ] **Yudhistira:**  1.5 Algorithmic Thinking (READ), 3.2 Tabel Kontribusi Anggota Tim (Update), feature/read-semua-data.
+- [ ] **Alghi:** Review PR, Fitur READ, 3.1 Pemetaan Pemenuhan Ketentuan Project (Update), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/read-kasus-tepi.
+- [ ] **Najwan:** 3.3 Screenshot Hasil Pengujian Program (Fitur READ), 3.2 Tabel Kontribusi Anggota Tim (Update), README (Update), Branch : feature/read-detail-id.
+- [ ] **Yudhistira:**  1.5 Algorithmic Thinking (Fitur READ), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/read-semua-data.
 
 ### Progress 5 — 4 Des 2026
-- [ ] **Alghi:** Review PR.
-- [ ] **Najwan:** Fitur Update.
-- [ ] **Yudhistira:** Fitur Delete.
-
+- [ ] **Alghi:** Review PR, 1.5 Algorithmic Thinking (Fitur Delete), 3.1 Pemetaan Pemenuhan Ketentuan Project (Update), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/update-delete-helper.
+- [ ] **Najwan:** Fitur Update, 1.5 Algorithmic Thinking (Fitur Update), README (Update), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/update-menu.
+- [ ] **Yudhistira:** Fitur Delete, 3.3 Screenshot Hasil Pengujian Program (Fitur Update & Delete), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/delete-menu.
 ### Progress 6 — 7 Des 2026
 - [ ] **Alghi:** Integrasi dan pengecekan syarat materi.
 - [ ] **Najwan:** Review PR.
