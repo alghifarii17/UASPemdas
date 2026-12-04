@@ -589,7 +589,22 @@ const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kateg
     console.log("Berhasil mengubah menu " + menu.id + ". Data terbaru:"); // memberi tahu data tersimpan
     cetakDetailMenu(menu); // menampilkan data setelah diubah
 }
-
+// DELETE : menghapus menu berdasarkan ID, dengan konfirmasi y/n
+async function hapusMenu(): Promise<void> {
+    const indeks: number = await pilihIndeksMenu("HAPUS MENU"); // mendapat posisi menu yang akan dihapus
+    // IF 21 : batal jika data kosong / ID tidak ditemukan / ID kosong
+    if (indeks === -1) {
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil objek menu yang akan dihapus
+    console.log("Data yang akan dihapus:"); // judul data yang dipilih
+    cetakDetailMenu(menu); // menampilkan data agar user yakin
+    const yakin: boolean = await bacaYaTidak("Yakin menghapus menu ini? (y/n): "); // konfirmasi y/n
+    // IF 22 (operator !) : jika user menjawab n, data tidak dihapus
+    if (!yakin) {
+        console.log("Penghapusan dibatalkan. Data tidak berubah."); // pesan batal
+        return; // keluar dari fungsi
+    }
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
