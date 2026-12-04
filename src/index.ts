@@ -503,7 +503,111 @@ async function tambahMenu(): Promise<void> {
     daftarMenu.push(menuBaru); // push : menambah menu baru ke akhir array
     console.log("Berhasil menambah menu dengan ID " + menuBaru.id + "."); // memberi tahu bahwa data tersimpan
     console.log("  " + menuBaru.id + " - " + menuBaru.nama + " (" + menuBaru.kategori + ", " + formatRupiah(menuBaru.harga) + ", stok " + menuBaru.stok + ")"); // ringkasan data yang baru ditambahkan
+}
+// FITUR UPDATE & DELETE (PROGRESS 5)
+// Fungsi (void): mencetak seluruh isi satu menu (dipakai untuk "nilai lama" dan konfirmasi hapus)
+function cetakDetailMenu(menu: MenuItem): void {
+    console.log("  ID       : " + menu.id); // mencetak ID
+    console.log("  Nama     : " + menu.nama); // mencetak nama
+    console.log("  Kategori : " + menu.kategori); // mencetak kategori
+    console.log("  Harga    : " + formatRupiah(menu.harga)); // mencetak harga
+    console.log("  Stok     : " + menu.stok); // mencetak stok
+    console.log("  Dijual   : " + (menu.tersedia ? "Ya" : "Tidak")); // mencetak pilihan tersedia
+    console.log("  Status   : " + ambilStatusMenu(menu)); // memakai fungsi status milik Progress 4
+}
 
+// Fungsi (mengembalikan nilai hitung): menampilkan daftar ID, meminta ID, lalu mengembalikan
+// posisi menu di array. Hasil -1 berarti proses harus dibatalkan (data kosong / ID salah).
+async function pilihIndeksMenu(judul: string): Promise<number> {
+    console.log("\n=== " + judul + " ==="); // menampilkan judul fitur
+    // IF 15 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return -1; // sinyal batal
+    }
+    console.log("Daftar menu:");
+    // forEach : mencetak ID dan nama tiap menu agar user mudah memilih
+    daftarMenu.forEach((menu) => {
+        console.log("  " + menu.id + " - " + menu.nama); // mencetak satu baris pilihan
+    });
+    const id: string = (await tanya("Masukkan ID menu: ")).toUpperCase(); // membaca ID, dijadikan huruf besar
+    // IF 16 : ID tidak boleh kosong
+    if (id === "") {
+        console.log("ID tidak boleh kosong."); // pesan validasi input kosong
+        return -1; // sinyal batal
+    }
+    const indeks: number = cariIndeksById(id); // findIndex : mencari posisi menu, -1 jika tidak ada
+    // IF 17 : pesan khusus jika ID tidak ditemukan
+    if (indeks === -1) {
+        console.log("Menu dengan ID " + id + " tidak ditemukan."); // memberi tahu ID tidak ada
+    }
+    return indeks; // mengembalikan posisi menu (atau -1)
+}
+// UPDATE : mengubah data menu berdasarkan ID. Enter = kolom tidak diubah (nilai lama dipakai).
+// Data baru baru disimpan setelah SEMUA input valid, jadi jika dibatalkan data tetap utuh.
+async function ubahMenu(): Promise<void> {
+    const indeks: number = await pilihIndeksMenu("UBAH MENU"); // mendapat posisi menu yang akan diubah
+    // IF 18 : batal jika data kosong / ID tidak ditemukan / ID kosong
+    if (indeks === -1) {
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil objek menu yang akan diubah
+    console.log("Data saat ini:"); // judul nilai lama
+    cetakDetailMenu(menu); // menampilkan nilai lama terlebih dahulu
+    console.log("Tekan Enter pada kolom yang tidak ingin diubah."); // petunjuk melewati kolom
+
+    const namaBaru: string = await bacaTeks("Nama baru [" + menu.nama + "]: ", menu.nama); // Enter = nama lama
+    // some : cek nama kembar dengan menu lain (menu yang sedang diubah tidak ikut dibandingkan)
+    const namaKembar: boolean = daftarMenu.some(
+        (item, i) => i !== indeks && item.nama.toLowerCase() === namaBaru.toLowerCase()
+    );
+    // IF 19 (majemuk di dalam some) : menolak nama yang sudah dipakai menu lain
+    if (namaKembar) {
+        console.log("Gagal: menu lain dengan nama tersebut sudah ada. Data tidak berubah."); // pesan nama kembar
+        return; // batal mengubah data
+    }
+const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kategori lama
+    const hargaBaru: number = await bacaAngka("Harga baru [" + menu.harga + "] (minimal 1): ", 1, menu.harga); // Enter = harga lama
+    const stokBaru: number = await bacaAngka("Stok baru [" + menu.stok + "] (minimal 0): ", 0, menu.stok); // Enter = stok lama
+    const tersediaBaru: boolean = await bacaYaTidak(
+        "Tersedia untuk dijual? (y/n) [" + (menu.tersedia ? "y" : "n") + "]: ", menu.tersedia
+    ); // Enter = status lama
+
+    // IF 20 (majemuk, operator &&) : jika tidak ada satu pun nilai yang berbeda, tidak perlu menyimpan
+    if (
+        namaBaru === menu.nama && kategoriBaru === menu.kategori && hargaBaru === menu.harga &&
+        stokBaru === menu.stok && tersediaBaru === menu.tersedia
+    ) {
+        console.log("Tidak ada perubahan. Data tetap seperti semula."); // pesan tanpa perubahan
+        return; // keluar dari fungsi
+    }
+    menu.nama = namaBaru; // menyimpan nama baru
+    menu.kategori = kategoriBaru; // menyimpan kategori baru
+    menu.harga = hargaBaru; // menyimpan harga baru
+    menu.stok = stokBaru; // menyimpan stok baru
+    menu.tersedia = tersediaBaru; // menyimpan status baru
+    console.log("Berhasil mengubah menu " + menu.id + ". Data terbaru:"); // memberi tahu data tersimpan
+    cetakDetailMenu(menu); // menampilkan data setelah diubah
+}
+// DELETE : menghapus menu berdasarkan ID, dengan konfirmasi y/n
+async function hapusMenu(): Promise<void> {
+    const indeks: number = await pilihIndeksMenu("HAPUS MENU"); // mendapat posisi menu yang akan dihapus
+    // IF 21 : batal jika data kosong / ID tidak ditemukan / ID kosong
+    if (indeks === -1) {
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil objek menu yang akan dihapus
+    console.log("Data yang akan dihapus:"); // judul data yang dipilih
+    cetakDetailMenu(menu); // menampilkan data agar user yakin
+    const yakin: boolean = await bacaYaTidak("Yakin menghapus menu ini? (y/n): "); // konfirmasi y/n
+    // IF 22 (operator !) : jika user menjawab n, data tidak dihapus
+    if (!yakin) {
+        console.log("Penghapusan dibatalkan. Data tidak berubah."); // pesan batal
+        return; // keluar dari fungsi
+    }
+    const dihapus: MenuItem[] = daftarMenu.splice(indeks, 1); // splice : membuang 1 elemen pada posisi indeks, array tetap rapat
+    console.log("Berhasil menghapus menu " + dihapus[0].id + " - " + dihapus[0].nama + "."); // memberi tahu data terhapus
+    console.log("Sisa menu: " + daftarMenu.length + " item."); // menunjukkan jumlah data sekarang
 }
 
 function tampilkanMenuUtama(): void {
@@ -521,6 +625,7 @@ function tampilkanMenuUtama(): void {
     console.log("==============================");
 }
 
+
 async function main(): Promise<void> {
     let berjalan: boolean = true;
     while (berjalan) {
@@ -537,8 +642,10 @@ async function main(): Promise<void> {
                 await tampilkanDetailMenu();
                 break;
             case "4":
+                await ubahMenu();
                 break;
             case "5":
+                await hapusMenu();
                 break;
             case "6":
                 break;
