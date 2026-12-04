@@ -543,7 +543,29 @@ async function pilihIndeksMenu(judul: string): Promise<number> {
     }
     return indeks; // mengembalikan posisi menu (atau -1)
 }
+// UPDATE : mengubah data menu berdasarkan ID. Enter = kolom tidak diubah (nilai lama dipakai).
+// Data baru baru disimpan setelah SEMUA input valid, jadi jika dibatalkan data tetap utuh.
+async function ubahMenu(): Promise<void> {
+    const indeks: number = await pilihIndeksMenu("UBAH MENU"); // mendapat posisi menu yang akan diubah
+    // IF 18 : batal jika data kosong / ID tidak ditemukan / ID kosong
+    if (indeks === -1) {
+        return; // keluar dari fungsi
+    }
+    const menu: MenuItem = daftarMenu[indeks]; // mengambil objek menu yang akan diubah
+    console.log("Data saat ini:"); // judul nilai lama
+    cetakDetailMenu(menu); // menampilkan nilai lama terlebih dahulu
+    console.log("Tekan Enter pada kolom yang tidak ingin diubah."); // petunjuk melewati kolom
 
+    const namaBaru: string = await bacaTeks("Nama baru [" + menu.nama + "]: ", menu.nama); // Enter = nama lama
+    // some : cek nama kembar dengan menu lain (menu yang sedang diubah tidak ikut dibandingkan)
+    const namaKembar: boolean = daftarMenu.some(
+        (item, i) => i !== indeks && item.nama.toLowerCase() === namaBaru.toLowerCase()
+    );
+    // IF 19 (majemuk di dalam some) : menolak nama yang sudah dipakai menu lain
+    if (namaKembar) {
+        console.log("Gagal: menu lain dengan nama tersebut sudah ada. Data tidak berubah."); // pesan nama kembar
+        return; // batal mengubah data
+    }
 
 
 function tampilkanMenuUtama(): void {
