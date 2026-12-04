@@ -605,6 +605,10 @@ async function hapusMenu(): Promise<void> {
         console.log("Penghapusan dibatalkan. Data tidak berubah."); // pesan batal
         return; // keluar dari fungsi
     }
+    const dihapus: MenuItem[] = daftarMenu.splice(indeks, 1); // splice : membuang 1 elemen pada posisi indeks, array tetap rapat
+    console.log("Berhasil menghapus menu " + dihapus[0].id + " - " + dihapus[0].nama + "."); // memberi tahu data terhapus
+    console.log("Sisa menu: " + daftarMenu.length + " item."); // menunjukkan jumlah data sekarang
+}
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
