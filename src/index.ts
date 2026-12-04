@@ -566,23 +566,7 @@ async function ubahMenu(): Promise<void> {
         console.log("Gagal: menu lain dengan nama tersebut sudah ada. Data tidak berubah."); // pesan nama kembar
         return; // batal mengubah data
     }
-
-
-function tampilkanMenuUtama(): void {
-    console.log("\n==============================");
-    console.log("        KASIR CAFE");
-    console.log("==============================");
-    console.log("1. Tambah menu      (Create)");
-    console.log("2. Lihat semua menu (Read)");
-    console.log("3. Detail menu / ID (Read)");
-    console.log("4. Ubah menu        (Update)");
-    console.log("5. Hapus menu       (Delete)");
-    console.log("6. Cari menu        (Search)");
-    console.log("7. Kasir / hitung pesanan");
-    console.log("0. Keluar");
-    console.log("==============================");
-}
-const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kategori lama
+    const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kategori lama
     const hargaBaru: number = await bacaAngka("Harga baru [" + menu.harga + "] (minimal 1): ", 1, menu.harga); // Enter = harga lama
     const stokBaru: number = await bacaAngka("Stok baru [" + menu.stok + "] (minimal 0): ", 0, menu.stok); // Enter = stok lama
     const tersediaBaru: boolean = await bacaYaTidak(
@@ -605,6 +589,23 @@ const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kateg
     console.log("Berhasil mengubah menu " + menu.id + ". Data terbaru:"); // memberi tahu data tersimpan
     cetakDetailMenu(menu); // menampilkan data setelah diubah
 }
+
+
+function tampilkanMenuUtama(): void {
+    console.log("\n==============================");
+    console.log("        KASIR CAFE");
+    console.log("==============================");
+    console.log("1. Tambah menu      (Create)");
+    console.log("2. Lihat semua menu (Read)");
+    console.log("3. Detail menu / ID (Read)");
+    console.log("4. Ubah menu        (Update)");
+    console.log("5. Hapus menu       (Delete)");
+    console.log("6. Cari menu        (Search)");
+    console.log("7. Kasir / hitung pesanan");
+    console.log("0. Keluar");
+    console.log("==============================");
+}
+
 
 async function main(): Promise<void> {
     let berjalan: boolean = true;
