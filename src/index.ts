@@ -566,7 +566,29 @@ async function ubahMenu(): Promise<void> {
         console.log("Gagal: menu lain dengan nama tersebut sudah ada. Data tidak berubah."); // pesan nama kembar
         return; // batal mengubah data
     }
+const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kategori lama
+    const hargaBaru: number = await bacaAngka("Harga baru [" + menu.harga + "] (minimal 1): ", 1, menu.harga); // Enter = harga lama
+    const stokBaru: number = await bacaAngka("Stok baru [" + menu.stok + "] (minimal 0): ", 0, menu.stok); // Enter = stok lama
+    const tersediaBaru: boolean = await bacaYaTidak(
+        "Tersedia untuk dijual? (y/n) [" + (menu.tersedia ? "y" : "n") + "]: ", menu.tersedia
+    ); // Enter = status lama
 
+    // IF 20 (majemuk, operator &&) : jika tidak ada satu pun nilai yang berbeda, tidak perlu menyimpan
+    if (
+        namaBaru === menu.nama && kategoriBaru === menu.kategori && hargaBaru === menu.harga &&
+        stokBaru === menu.stok && tersediaBaru === menu.tersedia
+    ) {
+        console.log("Tidak ada perubahan. Data tetap seperti semula."); // pesan tanpa perubahan
+        return; // keluar dari fungsi
+    }
+    menu.nama = namaBaru; // menyimpan nama baru
+    menu.kategori = kategoriBaru; // menyimpan kategori baru
+    menu.harga = hargaBaru; // menyimpan harga baru
+    menu.stok = stokBaru; // menyimpan stok baru
+    menu.tersedia = tersediaBaru; // menyimpan status baru
+    console.log("Berhasil mengubah menu " + menu.id + ". Data terbaru:"); // memberi tahu data tersimpan
+    cetakDetailMenu(menu); // menampilkan data setelah diubah
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
