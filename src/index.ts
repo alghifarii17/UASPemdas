@@ -503,8 +503,49 @@ async function tambahMenu(): Promise<void> {
     daftarMenu.push(menuBaru); // push : menambah menu baru ke akhir array
     console.log("Berhasil menambah menu dengan ID " + menuBaru.id + "."); // memberi tahu bahwa data tersimpan
     console.log("  " + menuBaru.id + " - " + menuBaru.nama + " (" + menuBaru.kategori + ", " + formatRupiah(menuBaru.harga) + ", stok " + menuBaru.stok + ")"); // ringkasan data yang baru ditambahkan
-
 }
+// FITUR UPDATE & DELETE (PROGRESS 5)
+// Fungsi (void): mencetak seluruh isi satu menu (dipakai untuk "nilai lama" dan konfirmasi hapus)
+function cetakDetailMenu(menu: MenuItem): void {
+    console.log("  ID       : " + menu.id); // mencetak ID
+    console.log("  Nama     : " + menu.nama); // mencetak nama
+    console.log("  Kategori : " + menu.kategori); // mencetak kategori
+    console.log("  Harga    : " + formatRupiah(menu.harga)); // mencetak harga
+    console.log("  Stok     : " + menu.stok); // mencetak stok
+    console.log("  Dijual   : " + (menu.tersedia ? "Ya" : "Tidak")); // mencetak pilihan tersedia
+    console.log("  Status   : " + ambilStatusMenu(menu)); // memakai fungsi status milik Progress 4
+}
+
+// Fungsi (mengembalikan nilai hitung): menampilkan daftar ID, meminta ID, lalu mengembalikan
+// posisi menu di array. Hasil -1 berarti proses harus dibatalkan (data kosong / ID salah).
+async function pilihIndeksMenu(judul: string): Promise<number> {
+    console.log("\n=== " + judul + " ==="); // menampilkan judul fitur
+    // IF 15 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return -1; // sinyal batal
+    }
+    console.log("Daftar menu:");
+    // forEach : mencetak ID dan nama tiap menu agar user mudah memilih
+    daftarMenu.forEach((menu) => {
+        console.log("  " + menu.id + " - " + menu.nama); // mencetak satu baris pilihan
+    });
+    const id: string = (await tanya("Masukkan ID menu: ")).toUpperCase(); // membaca ID, dijadikan huruf besar
+    // IF 16 : ID tidak boleh kosong
+    if (id === "") {
+        console.log("ID tidak boleh kosong."); // pesan validasi input kosong
+        return -1; // sinyal batal
+    }
+    const indeks: number = cariIndeksById(id); // findIndex : mencari posisi menu, -1 jika tidak ada
+    // IF 17 : pesan khusus jika ID tidak ditemukan
+    if (indeks === -1) {
+        console.log("Menu dengan ID " + id + " tidak ditemukan."); // memberi tahu ID tidak ada
+    }
+    return indeks; // mengembalikan posisi menu (atau -1)
+}
+
+
+
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
