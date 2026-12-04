@@ -641,8 +641,10 @@ async function main(): Promise<void> {
                 await tampilkanDetailMenu();
                 break;
             case "4":
+                await ubahMenu();
                 break;
             case "5":
+                await hapusMenu();
                 break;
             case "6":
                 break;
