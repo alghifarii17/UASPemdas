@@ -391,14 +391,8 @@ function padKanan(teks: string, lebar: number): string {
 function padKiri(teks: string, lebar: number): string {
     return teks.padStart(lebar, " "); // menambah spasi di kiri sampai selebar kolom
 }
-// READ (semua data): menampilkan seluruh menu dalam bentuk tabel rapi
-function tampilkanSemuaMenu(): void {
-    console.log("\n=== DAFTAR SEMUA MENU ==="); // menampilkan judul fitur
-    // IF 11 : pesan khusus jika data masih kosong (kasus tepi)
-    if (cekDataKosong()) {
-        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
-        return; // keluar dari fungsi
-    }
+// Fungsi (void): mencetak tabel rapi untuk daftar menu apa pun (dipakai fitur Read semua data dan Search)
+function cetakTabelMenu(daftar: MenuItem[]): void {
     const garis: string = "-".repeat(88); // garis pemisah tabel
     console.log(garis);
     console.log(
@@ -407,8 +401,8 @@ function tampilkanSemuaMenu(): void {
     ); // mencetak judul kolom tabel
     console.log(garis);
     // FOR : menelusuri array dengan indeks supaya nomor urut bisa dicetak
-    for (let i = 0; i < daftarMenu.length; i++) {
-        const menu: MenuItem = daftarMenu[i]; // mengambil menu pada posisi ke-i
+    for (let i = 0; i < daftar.length; i++) {
+        const menu: MenuItem = daftar[i]; // mengambil menu pada posisi ke-i
         console.log(
             padKanan(String(i + 1), 3) + " " + padKanan(menu.id, 6) + " " + padKanan(menu.nama, MAKS_NAMA) + " " +
             padKanan(menu.kategori, 9) + " " + padKiri(formatRupiah(menu.harga), 10) + " " +
@@ -416,7 +410,17 @@ function tampilkanSemuaMenu(): void {
         ); // mencetak satu baris data menu
     }
     console.log(garis);
-    cetakRingkasanMenu(); // memanggil fungsi ringkasan milik blok 3C
+}
+// READ (semua data): menampilkan seluruh menu dalam bentuk tabel rapi
+function tampilkanSemuaMenu(): void {
+    console.log("\n=== DAFTAR SEMUA MENU ==="); // menampilkan judul fitur
+    // IF 11 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    cetakTabelMenu(daftarMenu); // mencetak seluruh data dengan fungsi tabel yang bisa dipakai ulang
+    cetakRingkasanMenu(); // memanggil fungsi ringkasan
 }
 // READ (detail by ID): menampilkan seluruh informasi satu menu berdasarkan ID
 async function tampilkanDetailMenu(): Promise<void> {
