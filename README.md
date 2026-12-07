@@ -97,6 +97,7 @@ Pengembangan project dilakukan melalui beberapa tahapan:
 - [ ] **Alghi:** Review PR, 1.5 Algorithmic Thinking (Fitur Delete), 3.1 Pemetaan Pemenuhan Ketentuan Project (Update), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/update-delete-helper.
 - [ ] **Najwan:** Fitur Update, 1.5 Algorithmic Thinking (Fitur Update), README (Update), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/update-menu.
 - [ ] **Yudhistira:** Fitur Delete, 3.3 Screenshot Hasil Pengujian Program (Fitur Update & Delete), 3.2 Tabel Kontribusi Anggota Tim (Update), Branch : feature/delete-menu.
+
 ### Progress 6 — 7 Des 2026
 - [ ] **Alghi:** Integrasi dan pengecekan syarat materi.
 - [ ] **Najwan:** Review PR.
