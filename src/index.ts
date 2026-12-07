@@ -609,6 +609,30 @@ async function hapusMenu(): Promise<void> {
     console.log("Berhasil menghapus menu " + dihapus[0].id + " - " + dihapus[0].nama + "."); // memberi tahu data terhapus
     console.log("Sisa menu: " + daftarMenu.length + " item."); // menunjukkan jumlah data sekarang
 }
+// FITUR SEARCH (PROGRESS 6)
+
+// Fungsi (mengembalikan array): mencari menu yang nama atau ID-nya memuat kata kunci (tidak sensitif huruf besar/kecil)
+function cariByKataKunci(kunci: string): MenuItem[] {
+    const kataKunci: string = kunci.trim().toLowerCase(); // kata kunci dijadikan huruf kecil agar tidak sensitif huruf besar/kecil
+    // filter : menyimpan menu yang nama atau ID-nya (juga dijadikan huruf kecil) memuat kata kunci
+    return daftarMenu.filter(
+        (menu) => menu.nama.toLowerCase().includes(kataKunci) || menu.id.toLowerCase().includes(kataKunci)
+    );
+}
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan kategori
+function filterByKategori(daftar: MenuItem[], kategori: string): MenuItem[] {
+    return daftar.filter((menu) => menu.kategori === kategori); // filter : hanya menu dengan kategori yang sama
+}
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan rentang harga (batas bawah dan atas ikut dihitung)
+function filterByHarga(daftar: MenuItem[], hargaMin: number, hargaMaks: number): MenuItem[] {
+    return daftar.filter((menu) => menu.harga >= hargaMin && menu.harga <= hargaMaks); // filter : harga berada di dalam rentang
+}
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan status siap dijual (aktif dan stok lebih dari 0)
+function filterBySiapJual(daftar: MenuItem[], siapJual: boolean): MenuItem[] {
+    // filter : membandingkan status siap jual setiap menu dengan pilihan user
+    return daftar.filter((menu) => (menu.tersedia && menu.stok > 0) === siapJual);
+}
+
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
