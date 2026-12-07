@@ -609,6 +609,17 @@ async function hapusMenu(): Promise<void> {
     console.log("Berhasil menghapus menu " + dihapus[0].id + " - " + dihapus[0].nama + "."); // memberi tahu data terhapus
     console.log("Sisa menu: " + daftarMenu.length + " item."); // menunjukkan jumlah data sekarang
 }
+// FITUR SEARCH (PROGRESS 6)
+
+// Fungsi (mengembalikan array): mencari menu yang nama atau ID-nya memuat kata kunci (tidak sensitif huruf besar/kecil)
+function cariByKataKunci(kunci: string): MenuItem[] {
+    const kataKunci: string = kunci.trim().toLowerCase(); // kata kunci dijadikan huruf kecil agar tidak sensitif huruf besar/kecil
+    // filter : menyimpan menu yang nama atau ID-nya (juga dijadikan huruf kecil) memuat kata kunci
+    return daftarMenu.filter(
+        (menu) => menu.nama.toLowerCase().includes(kataKunci) || menu.id.toLowerCase().includes(kataKunci)
+    );
+}
+
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
     console.log("        KASIR CAFE");
