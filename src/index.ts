@@ -686,6 +686,30 @@ async function terapkanFilterTambahan(daftar: MenuItem[]): Promise<MenuItem[]> {
     }
     return hasil; // mengembalikan daftar menu hasil penyaringan
 }
+// SEARCH : mencari menu berdasarkan kata kunci (tidak sensitif huruf besar/kecil) dan 1 filter tambahan
+async function cariMenu(): Promise<void> {
+    console.log("\n=== CARI MENU ==="); // menampilkan judul fitur
+    // IF 30 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const kunci: string = await bacaTeks("Kata kunci (nama atau ID menu): "); // kata kunci wajib diisi
+    const hasilKunci: MenuItem[] = cariByKataKunci(kunci); // menu yang cocok dengan kata kunci
+    // IF 31 : pesan jika tidak ada menu yang memuat kata kunci (filter tidak perlu ditanyakan)
+    if (hasilKunci.length === 0) {
+        console.log("Tidak ada menu yang cocok dengan kata kunci '" + kunci + "'."); // memberi tahu hasil nihil
+        return; // keluar dari fungsi
+    }
+    const hasilAkhir: MenuItem[] = await terapkanFilterTambahan(hasilKunci); // menyaring hasil kata kunci dengan filter tambahan
+    console.log("\nHasil pencarian '" + kunci + "': " + hasilAkhir.length + " dari " + daftarMenu.length + " menu."); // menampilkan jumlah hasil
+    // IF 32 : pesan jika semua hasil kata kunci tersaring habis oleh filter tambahan
+    if (hasilAkhir.length === 0) {
+        console.log("Tidak ada menu yang cocok dengan kata kunci dan filter yang dipilih."); // memberi tahu hasil nihil
+        return; // keluar dari fungsi
+    }
+    cetakTabelMenu(hasilAkhir); // menampilkan hasil dalam tabel rapi
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
