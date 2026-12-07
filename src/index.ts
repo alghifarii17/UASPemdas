@@ -619,6 +619,10 @@ function cariByKataKunci(kunci: string): MenuItem[] {
         (menu) => menu.nama.toLowerCase().includes(kataKunci) || menu.id.toLowerCase().includes(kataKunci)
     );
 }
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan kategori
+function filterByKategori(daftar: MenuItem[], kategori: string): MenuItem[] {
+    return daftar.filter((menu) => menu.kategori === kategori); // filter : hanya menu dengan kategori yang sama
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
