@@ -613,6 +613,103 @@ async function hapusMenu(): Promise<void> {
     console.log("Berhasil menghapus menu " + dihapus[0].id + " - " + dihapus[0].nama + "."); // memberi tahu data terhapus
     console.log("Sisa menu: " + daftarMenu.length + " item."); // menunjukkan jumlah data sekarang
 }
+// FITUR SEARCH (PROGRESS 6)
+
+// Fungsi (mengembalikan array): mencari menu yang nama atau ID-nya memuat kata kunci (tidak sensitif huruf besar/kecil)
+function cariByKataKunci(kunci: string): MenuItem[] {
+    const kataKunci: string = kunci.trim().toLowerCase(); // kata kunci dijadikan huruf kecil agar tidak sensitif huruf besar/kecil
+    // filter : menyimpan menu yang nama atau ID-nya (juga dijadikan huruf kecil) memuat kata kunci
+    return daftarMenu.filter(
+        (menu) => menu.nama.toLowerCase().includes(kataKunci) || menu.id.toLowerCase().includes(kataKunci)
+    );
+}
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan kategori
+function filterByKategori(daftar: MenuItem[], kategori: string): MenuItem[] {
+    return daftar.filter((menu) => menu.kategori === kategori); // filter : hanya menu dengan kategori yang sama
+}
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan rentang harga (batas bawah dan atas ikut dihitung)
+function filterByHarga(daftar: MenuItem[], hargaMin: number, hargaMaks: number): MenuItem[] {
+    return daftar.filter((menu) => menu.harga >= hargaMin && menu.harga <= hargaMaks); // filter : harga berada di dalam rentang
+}
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan status siap dijual (aktif dan stok lebih dari 0)
+function filterBySiapJual(daftar: MenuItem[], siapJual: boolean): MenuItem[] {
+    // filter : membandingkan status siap jual setiap menu dengan pilihan user
+    return daftar.filter((menu) => (menu.tersedia && menu.stok > 0) === siapJual);
+}
+// Fungsi (mengembalikan nilai): membaca pilihan filter tambahan 1-4 (angka di atas 4 diulang)
+async function bacaPilihanFilter(): Promise<number> {
+    console.log("Filter tambahan: 1. Tanpa filter  2. Kategori  3. Rentang harga  4. Status siap jual"); // menampilkan pilihan filter
+    let pilihan: number = await bacaAngka("Pilih filter (1-4): ", 1); // pilihan minimal 1
+    // WHILE : ulangi jika pilihan di atas 4 (tidak ada pilihan tersebut)
+    while (pilihan > 4) {
+        console.log("Pilihan filter hanya 1 sampai 4."); // memberi tahu pilihan tidak ada
+        pilihan = await bacaAngka("Pilih filter (1-4): ", 1); // membaca ulang pilihan filter
+    }
+    return pilihan; // mengembalikan pilihan yang valid
+}
+// Fungsi (mengembalikan array): membaca rentang harga dari user lalu menyaring daftar menu
+async function filterHargaDariInput(daftar: MenuItem[]): Promise<MenuItem[]> {
+    const hargaMin: number = await bacaAngka("Harga minimum (Rp, minimal 0): ", 0); // batas bawah harga
+    let hargaMaks: number = await bacaAngka("Harga maksimum (Rp, minimal 0): ", 0); // batas atas harga
+    // WHILE : ulangi jika harga maksimum lebih kecil dari harga minimum
+    while (hargaMaks < hargaMin) {
+        console.log("Harga maksimum tidak boleh lebih kecil dari harga minimum."); // pesan rentang terbalik
+        hargaMaks = await bacaAngka("Harga maksimum (Rp, minimal 0): ", 0); // membaca ulang batas atas
+    }
+    console.log("Filter aktif: harga " + formatRupiah(hargaMin) + " sampai " + formatRupiah(hargaMaks)); // menampilkan filter yang dipakai
+    return filterByHarga(daftar, hargaMin, hargaMaks); // menyaring dengan fungsi penyaring harga
+}
+// Fungsi (mengembalikan array): menjalankan filter tambahan sesuai pilihan user pada hasil pencarian kata kunci
+async function terapkanFilterTambahan(daftar: MenuItem[]): Promise<MenuItem[]> {
+    const pilihan: number = await bacaPilihanFilter(); // membaca jenis filter (1-4)
+    let hasil: MenuItem[] = daftar; // awalnya tanpa filter
+    // SWITCH 4 : memilih jenis filter sesuai pilihan user (3 case + default)
+    switch (pilihan) {
+        case 2: {
+            const kategori: string = await bacaKategori(); // memilih kategori 1-3
+            console.log("Filter aktif: kategori " + kategori); // menampilkan filter yang dipakai
+            hasil = filterByKategori(daftar, kategori); // menyaring berdasarkan kategori
+            break; // keluar dari switch
+        }
+        case 3:
+            hasil = await filterHargaDariInput(daftar); // menyaring berdasarkan rentang harga
+            break; // keluar dari switch
+        case 4: {
+            const siapJual: boolean = await bacaYaTidak("Tampilkan hanya menu yang siap dijual? (y/n): "); // pilihan status
+            console.log("Filter aktif: " + (siapJual ? "siap dijual" : "tidak siap dijual")); // menampilkan filter yang dipakai
+            hasil = filterBySiapJual(daftar, siapJual); // menyaring berdasarkan status siap jual
+            break; // keluar dari switch
+        }
+        default:
+            console.log("Filter aktif: tanpa filter tambahan"); // pilihan 1 : hasil kata kunci dipakai apa adanya
+            break; // keluar dari switch
+    }
+    return hasil; // mengembalikan daftar menu hasil penyaringan
+}
+// SEARCH : mencari menu berdasarkan kata kunci (tidak sensitif huruf besar/kecil) dan 1 filter tambahan
+async function cariMenu(): Promise<void> {
+    console.log("\n=== CARI MENU ==="); // menampilkan judul fitur
+    // IF 30 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const kunci: string = await bacaTeks("Kata kunci (nama atau ID menu): "); // kata kunci wajib diisi
+    const hasilKunci: MenuItem[] = cariByKataKunci(kunci); // menu yang cocok dengan kata kunci
+    // IF 31 : pesan jika tidak ada menu yang memuat kata kunci (filter tidak perlu ditanyakan)
+    if (hasilKunci.length === 0) {
+        console.log("Tidak ada menu yang cocok dengan kata kunci '" + kunci + "'."); // memberi tahu hasil nihil
+        return; // keluar dari fungsi
+    }
+    const hasilAkhir: MenuItem[] = await terapkanFilterTambahan(hasilKunci); // menyaring hasil kata kunci dengan filter tambahan
+    console.log("\nHasil pencarian '" + kunci + "': " + hasilAkhir.length + " dari " + daftarMenu.length + " menu."); // menampilkan jumlah hasil
+    // IF 32 : pesan jika semua hasil kata kunci tersaring habis oleh filter tambahan
+    if (hasilAkhir.length === 0) {
+        console.log("Tidak ada menu yang cocok dengan kata kunci dan filter yang dipilih."); // memberi tahu hasil nihil
+        return; // keluar dari fungsi
+    }
+    cetakTabelMenu(hasilAkhir); // menampilkan hasil dalam tabel rapi
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
@@ -652,6 +749,7 @@ async function main(): Promise<void> {
                 await hapusMenu();
                 break;
             case "6":
+                await cariMenu();
                 break;
             case "7":
                 await hitungPesanan();
