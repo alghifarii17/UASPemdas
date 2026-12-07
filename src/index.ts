@@ -643,6 +643,18 @@ async function bacaPilihanFilter(): Promise<number> {
     }
     return pilihan; // mengembalikan pilihan yang valid
 }
+// Fungsi (mengembalikan array): membaca rentang harga dari user lalu menyaring daftar menu
+async function filterHargaDariInput(daftar: MenuItem[]): Promise<MenuItem[]> {
+    const hargaMin: number = await bacaAngka("Harga minimum (Rp, minimal 0): ", 0); // batas bawah harga
+    let hargaMaks: number = await bacaAngka("Harga maksimum (Rp, minimal 0): ", 0); // batas atas harga
+    // WHILE : ulangi jika harga maksimum lebih kecil dari harga minimum
+    while (hargaMaks < hargaMin) {
+        console.log("Harga maksimum tidak boleh lebih kecil dari harga minimum."); // pesan rentang terbalik
+        hargaMaks = await bacaAngka("Harga maksimum (Rp, minimal 0): ", 0); // membaca ulang batas atas
+    }
+    console.log("Filter aktif: harga " + formatRupiah(hargaMin) + " sampai " + formatRupiah(hargaMaks)); // menampilkan filter yang dipakai
+    return filterByHarga(daftar, hargaMin, hargaMaks); // menyaring dengan fungsi penyaring harga
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
