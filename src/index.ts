@@ -749,6 +749,7 @@ async function main(): Promise<void> {
                 await hapusMenu();
                 break;
             case "6":
+                await cariMenu();
                 break;
             case "7":
                 await hitungPesanan();
