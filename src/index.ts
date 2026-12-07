@@ -655,6 +655,33 @@ async function filterHargaDariInput(daftar: MenuItem[]): Promise<MenuItem[]> {
     console.log("Filter aktif: harga " + formatRupiah(hargaMin) + " sampai " + formatRupiah(hargaMaks)); // menampilkan filter yang dipakai
     return filterByHarga(daftar, hargaMin, hargaMaks); // menyaring dengan fungsi penyaring harga
 }
+// Fungsi (mengembalikan array): menjalankan filter tambahan sesuai pilihan user pada hasil pencarian kata kunci
+async function terapkanFilterTambahan(daftar: MenuItem[]): Promise<MenuItem[]> {
+    const pilihan: number = await bacaPilihanFilter(); // membaca jenis filter (1-4)
+    let hasil: MenuItem[] = daftar; // awalnya tanpa filter
+    // SWITCH 4 : memilih jenis filter sesuai pilihan user (3 case + default)
+    switch (pilihan) {
+        case 2: {
+            const kategori: string = await bacaKategori(); // memilih kategori 1-3
+            console.log("Filter aktif: kategori " + kategori); // menampilkan filter yang dipakai
+            hasil = filterByKategori(daftar, kategori); // menyaring berdasarkan kategori
+            break; // keluar dari switch
+        }
+        case 3:
+            hasil = await filterHargaDariInput(daftar); // menyaring berdasarkan rentang harga
+            break; // keluar dari switch
+        case 4: {
+            const siapJual: boolean = await bacaYaTidak("Tampilkan hanya menu yang siap dijual? (y/n): "); // pilihan status
+            console.log("Filter aktif: " + (siapJual ? "siap dijual" : "tidak siap dijual")); // menampilkan filter yang dipakai
+            hasil = filterBySiapJual(daftar, siapJual); // menyaring berdasarkan status siap jual
+            break; // keluar dari switch
+        }
+        default:
+            console.log("Filter aktif: tanpa filter tambahan"); // pilihan 1 : hasil kata kunci dipakai apa adanya
+            break; // keluar dari switch
+    }
+    return hasil; // mengembalikan daftar menu hasil penyaringan
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
