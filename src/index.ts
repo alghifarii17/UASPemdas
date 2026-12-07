@@ -391,14 +391,8 @@ function padKanan(teks: string, lebar: number): string {
 function padKiri(teks: string, lebar: number): string {
     return teks.padStart(lebar, " "); // menambah spasi di kiri sampai selebar kolom
 }
-// READ (semua data): menampilkan seluruh menu dalam bentuk tabel rapi
-function tampilkanSemuaMenu(): void {
-    console.log("\n=== DAFTAR SEMUA MENU ==="); // menampilkan judul fitur
-    // IF 11 : pesan khusus jika data masih kosong (kasus tepi)
-    if (cekDataKosong()) {
-        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
-        return; // keluar dari fungsi
-    }
+// Fungsi (void): mencetak tabel rapi untuk daftar menu apa pun (dipakai fitur Read semua data dan Search)
+function cetakTabelMenu(daftar: MenuItem[]): void {
     const garis: string = "-".repeat(88); // garis pemisah tabel
     console.log(garis);
     console.log(
@@ -407,8 +401,8 @@ function tampilkanSemuaMenu(): void {
     ); // mencetak judul kolom tabel
     console.log(garis);
     // FOR : menelusuri array dengan indeks supaya nomor urut bisa dicetak
-    for (let i = 0; i < daftarMenu.length; i++) {
-        const menu: MenuItem = daftarMenu[i]; // mengambil menu pada posisi ke-i
+    for (let i = 0; i < daftar.length; i++) {
+        const menu: MenuItem = daftar[i]; // mengambil menu pada posisi ke-i
         console.log(
             padKanan(String(i + 1), 3) + " " + padKanan(menu.id, 6) + " " + padKanan(menu.nama, MAKS_NAMA) + " " +
             padKanan(menu.kategori, 9) + " " + padKiri(formatRupiah(menu.harga), 10) + " " +
@@ -416,7 +410,17 @@ function tampilkanSemuaMenu(): void {
         ); // mencetak satu baris data menu
     }
     console.log(garis);
-    cetakRingkasanMenu(); // memanggil fungsi ringkasan milik blok 3C
+}
+// READ (semua data): menampilkan seluruh menu dalam bentuk tabel rapi
+function tampilkanSemuaMenu(): void {
+    console.log("\n=== DAFTAR SEMUA MENU ==="); // menampilkan judul fitur
+    // IF 11 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    cetakTabelMenu(daftarMenu); // mencetak seluruh data dengan fungsi tabel yang bisa dipakai ulang
+    cetakRingkasanMenu(); // memanggil fungsi ringkasan
 }
 // READ (detail by ID): menampilkan seluruh informasi satu menu berdasarkan ID
 async function tampilkanDetailMenu(): Promise<void> {
@@ -682,6 +686,30 @@ async function terapkanFilterTambahan(daftar: MenuItem[]): Promise<MenuItem[]> {
     }
     return hasil; // mengembalikan daftar menu hasil penyaringan
 }
+// SEARCH : mencari menu berdasarkan kata kunci (tidak sensitif huruf besar/kecil) dan 1 filter tambahan
+async function cariMenu(): Promise<void> {
+    console.log("\n=== CARI MENU ==="); // menampilkan judul fitur
+    // IF 30 : pesan khusus jika data masih kosong (kasus tepi)
+    if (cekDataKosong()) {
+        console.log("Data menu masih kosong. Tambahkan menu lebih dulu lewat pilihan 1."); // memberi tahu data kosong
+        return; // keluar dari fungsi
+    }
+    const kunci: string = await bacaTeks("Kata kunci (nama atau ID menu): "); // kata kunci wajib diisi
+    const hasilKunci: MenuItem[] = cariByKataKunci(kunci); // menu yang cocok dengan kata kunci
+    // IF 31 : pesan jika tidak ada menu yang memuat kata kunci (filter tidak perlu ditanyakan)
+    if (hasilKunci.length === 0) {
+        console.log("Tidak ada menu yang cocok dengan kata kunci '" + kunci + "'."); // memberi tahu hasil nihil
+        return; // keluar dari fungsi
+    }
+    const hasilAkhir: MenuItem[] = await terapkanFilterTambahan(hasilKunci); // menyaring hasil kata kunci dengan filter tambahan
+    console.log("\nHasil pencarian '" + kunci + "': " + hasilAkhir.length + " dari " + daftarMenu.length + " menu."); // menampilkan jumlah hasil
+    // IF 32 : pesan jika semua hasil kata kunci tersaring habis oleh filter tambahan
+    if (hasilAkhir.length === 0) {
+        console.log("Tidak ada menu yang cocok dengan kata kunci dan filter yang dipilih."); // memberi tahu hasil nihil
+        return; // keluar dari fungsi
+    }
+    cetakTabelMenu(hasilAkhir); // menampilkan hasil dalam tabel rapi
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
@@ -721,6 +749,7 @@ async function main(): Promise<void> {
                 await hapusMenu();
                 break;
             case "6":
+                await cariMenu();
                 break;
             case "7":
                 await hitungPesanan();
