@@ -734,7 +734,7 @@ async function main(): Promise<void> {
         const pilihan: string = await tanya("Pilih menu (0-7): ");
         switch (pilihan) {
             case "1":
-               await tambahMenu();
+                await tambahMenu();
                 break;
             case "2":
                 await tampilkanSemuaMenu();
