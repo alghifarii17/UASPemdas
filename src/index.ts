@@ -627,6 +627,11 @@ function filterByKategori(daftar: MenuItem[], kategori: string): MenuItem[] {
 function filterByHarga(daftar: MenuItem[], hargaMin: number, hargaMaks: number): MenuItem[] {
     return daftar.filter((menu) => menu.harga >= hargaMin && menu.harga <= hargaMaks); // filter : harga berada di dalam rentang
 }
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan status siap dijual (aktif dan stok lebih dari 0)
+function filterBySiapJual(daftar: MenuItem[], siapJual: boolean): MenuItem[] {
+    // filter : membandingkan status siap jual setiap menu dengan pilihan user
+    return daftar.filter((menu) => (menu.tersedia && menu.stok > 0) === siapJual);
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
