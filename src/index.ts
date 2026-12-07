@@ -632,6 +632,17 @@ function filterBySiapJual(daftar: MenuItem[], siapJual: boolean): MenuItem[] {
     // filter : membandingkan status siap jual setiap menu dengan pilihan user
     return daftar.filter((menu) => (menu.tersedia && menu.stok > 0) === siapJual);
 }
+// Fungsi (mengembalikan nilai): membaca pilihan filter tambahan 1-4 (angka di atas 4 diulang)
+async function bacaPilihanFilter(): Promise<number> {
+    console.log("Filter tambahan: 1. Tanpa filter  2. Kategori  3. Rentang harga  4. Status siap jual"); // menampilkan pilihan filter
+    let pilihan: number = await bacaAngka("Pilih filter (1-4): ", 1); // pilihan minimal 1
+    // WHILE : ulangi jika pilihan di atas 4 (tidak ada pilihan tersebut)
+    while (pilihan > 4) {
+        console.log("Pilihan filter hanya 1 sampai 4."); // memberi tahu pilihan tidak ada
+        pilihan = await bacaAngka("Pilih filter (1-4): ", 1); // membaca ulang pilihan filter
+    }
+    return pilihan; // mengembalikan pilihan yang valid
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
