@@ -623,6 +623,10 @@ function cariByKataKunci(kunci: string): MenuItem[] {
 function filterByKategori(daftar: MenuItem[], kategori: string): MenuItem[] {
     return daftar.filter((menu) => menu.kategori === kategori); // filter : hanya menu dengan kategori yang sama
 }
+// Fungsi (mengembalikan array): menyaring daftar menu berdasarkan rentang harga (batas bawah dan atas ikut dihitung)
+function filterByHarga(daftar: MenuItem[], hargaMin: number, hargaMaks: number): MenuItem[] {
+    return daftar.filter((menu) => menu.harga >= hargaMin && menu.harga <= hargaMaks); // filter : harga berada di dalam rentang
+}
 
 function tampilkanMenuUtama(): void {
     console.log("\n==============================");
