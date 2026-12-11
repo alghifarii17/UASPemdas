@@ -762,4 +762,3 @@ async function main(): Promise<void> {
 }
 
 main(); // menjalankan program
-
