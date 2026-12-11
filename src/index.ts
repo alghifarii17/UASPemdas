@@ -185,9 +185,9 @@ async function bacaKategori(nilaiLama: string = ""): Promise<string> {
     }
     return ambilNamaKategori(kode); // mengubah kode menjadi nama kategori
 }
-// ============================================================================
-// BAGIAN 2 : FONDASI PERHITUNGAN DAN FITUR KASIR (PENGEMBANGAN DARI UTS)
-// ============================================================================
+
+// FONDASI PERHITUNGAN DAN FITUR KASIR (PENGEMBANGAN DARI UTS)
+
 // Fungsi (mengembalikan nilai hitung): subtotal = harga satuan x jumlah
 function hitungSubtotal(harga: number, jumlah: number): number {
     return harga * jumlah; // operator aritmatika *
@@ -317,7 +317,7 @@ async function hitungPesanan(): Promise<void> {
 function cekDataKosong(): boolean {
     return daftarMenu.length === 0; // operator perbandingan === : true jika array tidak berisi data
 }
-// Fungsi: menentukan teks status sebuah menu (dipakai oleh blok 3A dan 3B)
+// Fungsi: menentukan teks status sebuah menu
 function ambilStatusMenu(menu: MenuItem): string {
     let status: string = ""; // menampung teks status hasil pengecekan
     // IF 8 (rantai if/else if/else dengan operator !) : urutan dari kondisi paling berat
@@ -349,11 +349,11 @@ function hitungTotalNilaiStok(): number {
     let total: number = 0; // penampung total nilai persediaan
     // FOR...OF : menjumlahkan nilai stok tiap menu
     for (const menu of daftarMenu) {
-        total += hitungSubtotal(menu.harga, menu.stok); // compound += : memakai fungsi hitungSubtotal milik Bagian 2
+        total += hitungSubtotal(menu.harga, menu.stok); // compound += : memakai fungsi hitungSubtotal
     }
     return total; // mengembalikan total nilai persediaan
 }
-// Fungsi (void): mencetak ringkasan data menu di bawah tabel (dipanggil oleh blok 3A)
+// Fungsi (void): mencetak ringkasan data menu di bawah tabel
 function cetakRingkasanMenu(): void {
     const jumlahSemua: number = daftarMenu.length; // jumlah seluruh menu
     const jumlahSiap: number = hitungJumlahTersedia(); // jumlah menu siap jual
@@ -437,12 +437,11 @@ async function tampilkanDetailMenu(): Promise<void> {
     console.log("Harga + pajak : " + formatRupiah(Math.round(hargaPlusPajak))); // mencetak harga setelah pajak
     console.log("Stok          : " + menu.stok); // mencetak stok
     console.log("Nilai stok    : " + formatRupiah(hitungSubtotal(menu.harga, menu.stok))); // harga x stok
-    console.log("Status        : " + ambilStatusMenu(menu)); // memakai fungsi status milik blok 3C
+    console.log("Status        : " + ambilStatusMenu(menu)); // memakai fungsi ambilStatusMenu
     console.log(garis);
 }
-// ============================================================================
-// BAGIAN 4 : FITUR CREATE / TAMBAH MENU (PROGRESS 3)
-// ============================================================================
+
+// FITUR CREATE / TAMBAH MENU (PROGRESS 3)
 
 // Fungsi: membaca ID menu baru. Enter = ID dibuat otomatis, atau user boleh mengetik ID sendiri.
 // ID yang diketik divalidasi: hanya huruf/angka, maksimal 10 karakter, dan tidak boleh kembar.
