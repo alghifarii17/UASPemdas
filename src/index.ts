@@ -197,7 +197,7 @@ function hitungSubtotal(harga: number, jumlah: number): number {
 // Diskon hanya untuk member, persentasenya ditentukan metode pembayaran.
 function hitungDiskon(subtotal: number, jumlah: number, member: boolean, metode: number): number {
     let persen: number = 0; // persentase diskon, awalnya 0
-    // IF 21 (tingkat 1) : diskon hanya berlaku untuk member
+    //  (tingkat 1) : diskon hanya berlaku untuk member
     if (member) {
         // SWITCH 3 (tingkat 2) : persentase diskon menurut metode pembayaran
         switch (metode) {
@@ -451,15 +451,15 @@ async function bacaIdBaru(): Promise<string> {
     // WHILE : ulangi pertanyaan sampai ID yang dimasukkan valid
     while (!valid) {
         const masukan: string = (await tanya("ID menu (Enter = otomatis): ")).toUpperCase(); // membaca ID, dijadikan huruf besar
-        // IF 1 : Enter kosong berarti ID dibuat otomatis (dijamin unik oleh buatIdBaru)
+        // IF 33 : Enter kosong berarti ID dibuat otomatis (dijamin unik oleh buatIdBaru)
         if (masukan === "") {
             idHasil = buatIdBaru(); // membuat ID otomatis yang belum dipakai
             valid = true; // menandai ID sudah valid
         } else if (masukan.length > 10 || !/^[A-Z0-9]+$/.test(masukan)) {
-            // IF 2 (majemuk, operator || dan !) : tolak ID terlalu panjang atau berisi spasi/simbol
+            // IF 34 (majemuk, operator || dan !) : tolak ID terlalu panjang atau berisi spasi/simbol
             console.log("ID hanya boleh huruf dan angka tanpa spasi, maksimal 10 karakter."); // pesan format ID salah
         } else if (cariIndeksById(masukan) !== -1) {
-            // IF 3 : tolak ID yang sudah dipakai menu lain (pencegahan duplikasi ID)
+            // IF 35 : tolak ID yang sudah dipakai menu lain (pencegahan duplikasi ID)
             console.log("ID " + masukan + " sudah dipakai menu lain. Gunakan ID yang berbeda."); // pesan ID kembar
         } else {
             idHasil = masukan; // ID yang diketik sudah benar dan belum dipakai
@@ -474,7 +474,7 @@ async function tambahMenu(): Promise<void> {
     const nama: string = await bacaTeks("Nama menu: "); // nama wajib diisi (tidak kosong, maksimal 30 karakter)
     // some : memeriksa apakah sudah ada menu dengan nama yang sama (huruf besar/kecil diabaikan)
     const namaKembar: boolean = daftarMenu.some((menu) => menu.nama.toLowerCase() === nama.toLowerCase());
-    // IF 4 : menolak nama yang sudah dipakai menu lain
+    // IF 36 : menolak nama yang sudah dipakai menu lain
     if (namaKembar) {
         console.log("Gagal: menu dengan nama tersebut sudah ada."); // pesan nama kembar
         return; // batal menambah data
@@ -578,7 +578,7 @@ const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kateg
 // DELETE : menghapus menu berdasarkan ID, dengan konfirmasi y/n
 async function hapusMenu(): Promise<void> {
     const indeks: number = await pilihIndeksMenu("HAPUS MENU"); // mendapat posisi menu yang akan dihapus
-    // IF 21 : batal jika data kosong / ID tidak ditemukan / ID kosong
+    // IF 28 : batal jika data kosong / ID tidak ditemukan / ID kosong
     if (indeks === -1) {
         return; // keluar dari fungsi
     }
@@ -586,7 +586,7 @@ async function hapusMenu(): Promise<void> {
     console.log("Data yang akan dihapus:"); // judul data yang dipilih
     cetakDetailMenu(menu); // menampilkan data agar user yakin
     const yakin: boolean = await bacaYaTidak("Yakin menghapus menu ini? (y/n): "); // konfirmasi y/n
-    // IF 22 (operator !) : jika user menjawab n, data tidak dihapus
+    // IF 29 (operator !) : jika user menjawab n, data tidak dihapus
     if (!yakin) {
         console.log("Penghapusan dibatalkan. Data tidak berubah."); // pesan batal
         return; // keluar dari fungsi
