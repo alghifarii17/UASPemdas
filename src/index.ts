@@ -1,26 +1,31 @@
+// Fondasi Bersama
 // @ts-ignore
-import * as readline from "readline";
-declare const process: any;
+import * as readline from "readline";  //modul bawaan Node.js untuk membaca input dari terminal
+declare const process: any; //mendeklarasikan objek process (dipakai untuk process.stdin dan process.exit)
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
+//membuat antarmuka baca/tulis terminal
+const rl = readline.createInterface({ 
+    input: process.stdin, // sumber input: keyboard
+    output: process.stdout, // tujuan output: layar terminal
 });
 
+// iterator baris: dipakai agar setiap pertanyaan bisa ditunggu dengan await
 const iteratorBaris = rl[Symbol.asyncIterator]();
 
+// struktur data satu menu
 interface MenuItem {
-    id: string;
-    nama: string;
-    kategori: string;
-    harga: number;
-    stok: number;
-    tersedia: boolean;
+    id: string;  // kode unik menu, contoh M001
+    nama: string; // nama menu
+    kategori: string; // Minuman / Makanan / Lainnya
+    harga: number; // harga satuan dalam rupiah
+    stok: number; // jumlah persediaan
+    tersedia: boolean; // true bila menu aktif dijual
 }
 
-const PAJAK: number = 0.1;
-const MAKS_NAMA: number = 30;
+const PAJAK: number = 0.1;  // pajak 10% (nilai tetap, memakai const)
+const MAKS_NAMA: number = 30; // panjang maksimal nama/teks (nilai tetap)
 
+// data awal (seed) disimpan di array di dalam memori
 const daftarMenu: MenuItem[] = [
     { id: "M001", nama: "Milktea", kategori: "Minuman", harga: 15000, stok: 20, tersedia: true },
     { id: "M002", nama: "Tea", kategori: "Minuman", harga: 10000, stok: 30, tersedia: true },
@@ -30,20 +35,25 @@ const daftarMenu: MenuItem[] = [
     { id: "M006", nama: "Roti Bakar", kategori: "Makanan", harga: 12000, stok: 25, tersedia: true },
 ];
 
-let nomorUrut: number = daftarMenu.length;
+let nomorUrut: number = daftarMenu.length; // penghitung untuk membuat ID otomatis (berubah, memakai let)
 
+// Fungsi: menampilkan pertanyaan lalu menunggu jawaban user (mengembalikan teks tanpa spasi tepi)
 async function tanya(pertanyaan: string): Promise<string> {
-    rl.setPrompt(pertanyaan);
-    rl.prompt();
-    const hasil = await iteratorBaris.next();
+    rl.setPrompt(pertanyaan); // mengatur teks pertanyaan
+    rl.prompt(); // menampilkan pertanyaan di layar
+    const hasil = await iteratorBaris.next();  // menunggu user menekan Enter
+
+    // IF : jika input sudah berakhir (misal Ctrl+D), program dihentikan dengan rapi
     if (hasil.done) {
-        console.log("\nInput berakhir. Program dihentikan.");
-        process.exit(0);
+        console.log("\nInput berakhir. Program dihentikan."); // memberi tahu program berhenti
+        process.exit(0); // keluar dari program
     }
-    return String(hasil.value ?? "").trim();
+    return String(hasil.value ?? "").trim(); // mengembalikan jawaban tanpa spasi di tepi
 }
 
+// Fungsi: mengubah angka menjadi format rupiah, contoh 15000 -> Rp15.000 (dibulatkan ke rupiah)
 function formatRupiah(angka: number): string {
+    // findIndex mencari elemen pertama yang ID-nya sama (huruf besar/kecil diabaikan)
     return "Rp" + angka.toLocaleString("id-ID");
 }
 
@@ -199,7 +209,7 @@ function hitungDiskon(subtotal: number, jumlah: number, member: boolean, metode:
     let persen: number = 0; // persentase diskon, awalnya 0
     //  (tingkat 1) : diskon hanya berlaku untuk member
     if (member) {
-        // SWITCH 3 (tingkat 2) : persentase diskon menurut metode pembayaran
+        // SWITCH 2 (tingkat 2) : persentase diskon menurut metode pembayaran
         switch (metode) {
             case 1: // Cash
                 // IF 22 (tingkat 3) : diskon 5% jika beli minimal 5
@@ -645,7 +655,7 @@ async function filterHargaDariInput(daftar: MenuItem[]): Promise<MenuItem[]> {
 async function terapkanFilterTambahan(daftar: MenuItem[]): Promise<MenuItem[]> {
     const pilihan: number = await bacaPilihanFilter(); // membaca jenis filter (1-4)
     let hasil: MenuItem[] = daftar; // awalnya tanpa filter
-    // SWITCH 4 : memilih jenis filter sesuai pilihan user (3 case + default)
+    // SWITCH 3 : memilih jenis filter sesuai pilihan user (3 case + default)
     switch (pilihan) {
         case 2: {
             const kategori: string = await bacaKategori(); // memilih kategori 1-3
@@ -693,60 +703,63 @@ async function cariMenu(): Promise<void> {
     cetakTabelMenu(hasilAkhir); // menampilkan hasil dalam tabel rapi
 }
 
+// Fungsi (void, tanpa parameter): mencetak tampilan menu utama
 function tampilkanMenuUtama(): void {
-    console.log("\n==============================");
-    console.log("        KASIR CAFE");
-    console.log("==============================");
-    console.log("1. Tambah menu      (Create)");
-    console.log("2. Lihat semua menu (Read)");
-    console.log("3. Detail menu / ID (Read)");
-    console.log("4. Ubah menu        (Update)");
-    console.log("5. Hapus menu       (Delete)");
-    console.log("6. Cari menu        (Search)");
-    console.log("7. Kasir / hitung pesanan");
-    console.log("0. Keluar");
-    console.log("==============================");
+    console.log("\n=============================="); // garis atas menu
+    console.log("        KASIR CAFE"); // judul aplikasi
+    console.log("=============================="); // garis bawah judul
+    console.log("1. Tambah menu      (Create)"); // pilihan 1
+    console.log("2. Lihat semua menu (Read)"); // pilihan 2
+    console.log("3. Detail menu / ID (Read)"); // pilihan 3
+    console.log("4. Ubah menu        (Update)"); // pilihan 4
+    console.log("5. Hapus menu       (Delete)"); // pilihan 5 
+    console.log("6. Cari menu        (Search)"); // pilihan 6
+    console.log("7. Kasir / hitung pesanan"); // pilihan 7
+    console.log("0. Keluar"); // pilihan keluar
+    console.log("==============================");  // garis penutup menu
 }
 
-
+// Fungsi utama: mengulang menu sampai pengguna memilih keluar (0)
 async function main(): Promise<void> {
-    let berjalan: boolean = true;
+    let berjalan: boolean = true; // penanda program masih berjalan
+    // WHILE : menu terus ditampilkan selama berjalan bernilai true
     while (berjalan) {
-        tampilkanMenuUtama();
-        const pilihan: string = await tanya("Pilih menu (0-7): ");
+        tampilkanMenuUtama(); // menampilkan menu utama
+        const pilihan: string = await tanya("Pilih menu (0-7): "); // membaca pilihan menu
+        // SWITCH 4 : memanggil fitur sesuai pilihan (7 case + default untuk input tidak valid)
         switch (pilihan) {
             case "1":
-                await tambahMenu();
-                break;
+                await tambahMenu(); // fitur Create
+                break; // keluar dari switch
             case "2":
-                await tampilkanSemuaMenu();
-                break;
+                await tampilkanSemuaMenu(); // fitur Read semua data
+                break; // keluar dari switch
             case "3":
-                await tampilkanDetailMenu();
-                break;
+                await tampilkanDetailMenu(); // fitur Read detail by ID
+                break; // keluar dari switch
             case "4":
-                await ubahMenu();
-                break;
+                await ubahMenu(); // fitur Update
+                break; // keluar dari switch
             case "5":
-                await hapusMenu();
-                break;
+                await hapusMenu(); // fitur Delete
+                break; // keluar dari switch
             case "6":
-                await cariMenu();
-                break;
+                await cariMenu(); // fitur Search
+                break; // keluar dari switch
             case "7":
-                await hitungPesanan();
-                break;
+                await hitungPesanan(); // fitur kasir
+                break; // keluar dari switch
             case "0":
-                berjalan = false;
+                berjalan = false; // menghentikan perulangan menu
                 console.log("Terima kasih. Program selesai.");
                 break;
             default:
-                console.log("Pilihan tidak valid. Masukkan angka 0 sampai 7.");
-                break;
+                console.log("Pilihan tidak valid. Masukkan angka 0 sampai 7."); // input menu tidak valid ditangani
+                break; // keluar dari switch
         }
     }
-    rl.close();
+    rl.close(); // menutup antarmuka terminal
 }
 
-main();
+main(); // menjalankan program
 
