@@ -530,7 +530,7 @@ async function pilihIndeksMenu(judul: string): Promise<number> {
     return indeks; // mengembalikan posisi menu (atau -1)
 }
 // UPDATE : mengubah data menu berdasarkan ID. Enter = kolom tidak diubah (nilai lama dipakai).
-// Data baru baru disimpan setelah SEMUA input valid, jadi jika dibatalkan data tetap utuh.
+// Data baru disimpan setelah SEMUA input valid, jadi jika dibatalkan data tetap utuh.
 async function ubahMenu(): Promise<void> {
     const indeks: number = await pilihIndeksMenu("UBAH MENU"); // mendapat posisi menu yang akan diubah
     // IF 18 : batal jika data kosong / ID tidak ditemukan / ID kosong
@@ -552,7 +552,7 @@ async function ubahMenu(): Promise<void> {
         console.log("Gagal: menu lain dengan nama tersebut sudah ada. Data tidak berubah."); // pesan nama kembar
         return; // batal mengubah data
     }
-const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kategori lama
+    const kategoriBaru: string = await bacaKategori(menu.kategori); // Enter = kategori lama
     const hargaBaru: number = await bacaAngka("Harga baru [" + menu.harga + "] (minimal 1): ", 1, menu.harga); // Enter = harga lama
     const stokBaru: number = await bacaAngka("Stok baru [" + menu.stok + "] (minimal 0): ", 0, menu.stok); // Enter = stok lama
     const tersediaBaru: boolean = await bacaYaTidak(
