@@ -1,3 +1,4 @@
+
 # Kasir Café (Console TypeScript)
 
 # Aplikasi Kasir Café (CLI)
@@ -247,71 +248,74 @@ Riwayat lengkap dapat dilihat pada halaman [Commits](https://github.com/alghifar
 
 ### Flowchart alur menu utama
 
-![Flowchart menu utama](Screenshot1_1.png)
+<img width="800" height="1214" alt="flowchart menu utama drawio" src="https://github.com/user-attachments/assets/bbdf9146-e3db-4d1b-bcaa-fc33994d8b31" />
 
 ### Menu utama, Kasir, dan keluar program
 
+
+
 Kasir saat menu tidak tersedia atau ID tidak ditemukan:
 
-![Kasir menu tidak tersedia](Screenshot1_2.png)
+<img width="688" height="559" alt="Screenshot1_1" src="https://github.com/user-attachments/assets/8023ec18-fa5e-4d25-9bb8-35068bcdf33f" />
 
 Transaksi Kasir dan struk pembelian:
 
-![Struk pembelian](docs/screenshots/02-kasir-struk-pembelian.png)
+<img width="867" height="913" alt="Screenshot 2026-12-11 184356" src="https://github.com/user-attachments/assets/68ee867a-f9f6-433a-aa63-66e5df638c31" />
+
 
 Keluar dari program:
 
-![Keluar program](docs/screenshots/03-keluar-program.png)
+<img width="373" height="308" alt="Screenshot 2026-12-11 184612" src="https://github.com/user-attachments/assets/e932b420-8d40-40e0-995f-eba72390f832" />
 
 ### Create (tambah menu dan validasi)
 
 Berhasil menambah menu:
 
-![Create berhasil](docs/screenshots/04-create-berhasil.png)
+<img width="290" height="326" alt="Screenshot2_1" src="https://github.com/user-attachments/assets/4595b29f-0c54-4353-a901-4ff4e8fba8ad" />
 
 Ditolak karena nama menu sudah ada:
 
-![Create nama kembar](docs/screenshots/05-create-nama-kembar.png)
+<img width="478" height="397" alt="Screenshot2_2" src="https://github.com/user-attachments/assets/2a3a98fd-e35a-458f-96d9-03c53118c668" />
 
 ### Read (tampil semua data dan detail by ID)
 
 Tabel seluruh menu beserta ringkasan:
 
-![Read semua data](docs/screenshots/06-read-semua-data.png)
+<img width="863" height="652" alt="Screenshot3_2" src="https://github.com/user-attachments/assets/5ff0b7b9-1a91-4fc1-afea-f183236941dd" />
 
 Detail satu menu berdasarkan ID:
 
-![Read detail ID](docs/screenshots/07-read-detail-id.png)
+<img width="548" height="586" alt="Screenshot3_1" src="https://github.com/user-attachments/assets/ffc85537-d034-47e7-b961-417e05842060" />
 
 ID tidak ditemukan:
 
-![Read ID tidak ditemukan](docs/screenshots/08-read-id-tidak-ditemukan.png)
+<img width="273" height="240" alt="Screenshot3_3" src="https://github.com/user-attachments/assets/a93334c5-4ae2-4f36-a741-83f01487da98" />
 
 ### Update (ubah menu)
 
-![Update menu](docs/screenshots/09-update-menu.png)
+<img width="684" height="857" alt="Screenshot4_1" src="https://github.com/user-attachments/assets/784652b5-4787-4742-a6b7-53aa8753677e" />
 
 ### Delete (hapus menu dengan konfirmasi y/n)
 
-![Delete menu](docs/screenshots/10-delete-menu.png)
+<img width="698" height="713" alt="Screenshot5_1" src="https://github.com/user-attachments/assets/1c65f4cf-528f-4aae-8a75-5f5725092982" />
 
 ### Search (kata kunci dan filter tambahan)
 
 Tanpa filter tambahan:
 
-![Search tanpa filter](docs/screenshots/11-search-tanpa-filter.png)
+<img width="842" height="596" alt="Screenshot6_1" src="https://github.com/user-attachments/assets/76b817d9-836f-453f-9248-df9b81abb2a7" />
 
 Filter kategori:
 
-![Search kategori](docs/screenshots/12-search-filter-kategori.png)
+<img width="885" height="638" alt="Screenshot6_2" src="https://github.com/user-attachments/assets/86fdfde2-0100-4ce6-a730-43299d9b19ad" />
 
 Filter rentang harga:
 
-![Search harga](docs/screenshots/13-search-filter-harga.png)
+<img width="892" height="626" alt="Screenshot6_3" src="https://github.com/user-attachments/assets/b9d38891-baa3-471d-8d87-1804e26bc7db" />
 
 Filter status siap jual:
 
-![Search status](docs/screenshots/14-search-filter-status.png)
+<img width="891" height="608" alt="Screenshot6_4" src="https://github.com/user-attachments/assets/a92445ae-3c7a-4b13-9dda-a30b78c885eb" />
 
 ---
 
