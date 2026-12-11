@@ -247,13 +247,13 @@ Riwayat lengkap dapat dilihat pada halaman [Commits](https://github.com/alghifar
 
 ### Flowchart alur menu utama
 
-![Flowchart menu utama](docs/screenshots/00-flowchart-menu-utama.png)
+![Flowchart menu utama](Screenshot1_1.png)
 
 ### Menu utama, Kasir, dan keluar program
 
 Kasir saat menu tidak tersedia atau ID tidak ditemukan:
 
-![Kasir menu tidak tersedia](docs/screenshots/01-menu-utama-kasir-menu-tidak-tersedia.png)
+![Kasir menu tidak tersedia](Screenshot1_2.png)
 
 Transaksi Kasir dan struk pembelian:
 
